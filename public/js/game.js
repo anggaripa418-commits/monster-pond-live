@@ -31,20 +31,19 @@ let L, LI, LOC, nfCache = {};
 function setLang(lang) {
   cfg.lang = D.T[lang] ? lang : 'id'; L = D.T[cfg.lang]; LI = D.LANG_IDX[cfg.lang]; LOC = D.LOCALE[cfg.lang]; nfCache = {};
   document.documentElement.lang = cfg.lang;
-  $('#title').textContent = L.title;
   const kw = cfg.joinKeywords.find(k => ({ id: /mancing|pancing/, en: /fish|join|cast/ }[cfg.lang] || /./).test(k)) || cfg.joinKeywords[0];
   joinKw = kw;
   $('#joinA').textContent = L.joinA; $('#joinKw').textContent = kw; $('#joinB').textContent = L.joinB;
-  $('#rareL').textContent = L.rare; $('#heartL').textContent = L.hearts; $('#gT').textContent = L.guide; $('#dexL').textContent = L.dex;
+  $('#rareL').textContent = L.rare; $('#heartL').textContent = L.hearts; $('#gT').textContent = L.gifts; $('#dexL').textContent = L.dex;
   renderGuide(); updateDex();
   boardDirty = true;
 }
 let joinKw = 'mancing';
 function renderGuide() {
   const heart = '<path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#ff4f7b"/>';
-  const row = (k, v, cls = '') => `<li class="${cls}"><span class="k">${k}</span><span class="arr">▶</span><span class="v">${esc(v)}</span></li>`;
+  const row = (k, v, cls = '') => `<li class="${cls}"><span class="k">${k}</span><span class="v">${esc(v)}</span></li>`;
   const G = Object.fromEntries(D.GIFTS.map(g => [g.act, g.min])), coin = (n, plus) => `<i class="coin">${fmtN(n)}${plus ? '+' : ''}</i>`;
-  $('#gL').innerHTML = row(`<span class="kw">${esc(joinKw)}</span>`, L.gJoin) + row(`<svg class="ico" viewBox="0 0 24 24">${heart}</svg>${esc(L.gLike)}`, L.gLikeD) +
+  $('#gL').innerHTML = row(`<svg class="ico" viewBox="0 0 24 24">${heart}</svg>${esc(L.gLike)}`, L.gLikeD) +
     row(coin(G.bait), L.gBait) + row(coin(G.bait2, 1), L.gBait2) + row(coin(G.rod, 1), L.gRod, 'big') + row(coin(G.rain, 1), L.gRain, 'big') + row(coin(G.boss, 1), L.gBoss, 'boss');
 }
 function updateDex(pop) {
@@ -66,7 +65,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x2d5a2a);
 scene.fog = new THREE.Fog(0x2d5a2a, 40, 80);
 const camera = new THREE.PerspectiveCamera(34, 9 / 16, .1, 200);
-const camTarget = new THREE.Vector3(0, 0, -4.4);
+const camTarget = new THREE.Vector3(0, 0, -3.6);
 let shake = 0; const camBase = new THREE.Vector3();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W = 1, H = 1;
@@ -398,7 +397,7 @@ function updateLeaps(dt) {
 /* ================= anglers ================= */
 const SEATS = clamp(cfg.seats | 0, 8, 60);
 const seats = new Array(SEATS).fill(null);
-const SEAT_GAP = .2; // share of the ring at the far (top) end kept free: the leaderboard and guide cover it
+const SEAT_GAP = .25; // share of the ring at the far (top) end kept free: the leaderboard and guide cover it
 const seatPos = Array.from({ length: SEATS }, (_, i) => { const a = aAt(fracOfA + .5 + SEAT_GAP / 2 + (i + .5) / SEATS * (1 - SEAT_GAP)), p = ePt(a, .42); return { a, x: p.x, z: p.z, nx: p.nx, nz: p.nz }; });
 const SKINS = [0xf2c9a0, 0xe0ac7e, 0xc68a5a, 0x9a6440, 0xf5d5b8], SHIRTS = [0xe8443a, 0x3fa9ff, 0x3fbf5f, 0xffc93c, 0xff7fb0, 0x8a5cff, 0xffffff, 0x25c4b8, 0xff8a3d, 0x2f4fa0], PANTS = [0x2d3550, 0x4a3a2a, 0x1f2a24, 0x5a5f6a];
 const G = { leg: new THREE.CylinderGeometry(.055, .05, .32, 6), body: new THREE.CylinderGeometry(.14, .19, .42, 8), head: new THREE.SphereGeometry(.16, 12, 9), hat: new THREE.ConeGeometry(.26, .17, 14), cap: new THREE.SphereGeometry(.17, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), brim: new THREE.BoxGeometry(.2, .02, .14), arm: new THREE.CylinderGeometry(.045, .04, .3, 6), rod: new THREE.CylinderGeometry(.01, .022, 1.5, 5).rotateX(Math.PI / 2).translate(0, 0, .75), crownB: new THREE.CylinderGeometry(.14, .12, .1, 10, 1, true), crownP: new THREE.ConeGeometry(.04, .12, 5), gem: new THREE.SphereGeometry(.035, 8, 6), bob1: new THREE.SphereGeometry(.07, 10, 6, 0, 6.29, 0, Math.PI / 2), bob2: new THREE.SphereGeometry(.07, 10, 6, 0, 6.29, Math.PI / 2, Math.PI / 2) };
@@ -728,7 +727,7 @@ function startTeam(p) {
   if (strikeP === p) clearStrike();
   team = { p, prog: 35, t: cfg.teamSeconds, helpers: new Map(), a: 0 };
   p.state = 'team'; shake = .5; sfx.roar();
-  showEvent('', t('teamTitle', { u: p.name }), `${esc(t('teamHint', { cmd: L.teamCmd }))}<br><span class="cmd">${esc(L.teamCmd.toUpperCase())}</span>`, 35, '');
+  showEvent('team', t('teamTitle', { u: p.name }), `${esc(t('teamHint', { cmd: L.teamCmd }))}<br><span class="cmd">${esc(L.teamCmd.toUpperCase())}</span>`, 35, '');
 }
 function teamPull(p, amt) {
   if (!team) return; team.prog = Math.min(100, team.prog + amt); team.helpers.set(p, (team.helpers.get(p) || 0) + amt);
@@ -838,15 +837,19 @@ function updateBoss(dt, now) {
 }
 
 /* ================= HUD ================= */
-function showEvent(kind, title, html, pct, sub) { const e = $('#event'); e.className = 'hud event on ' + kind; $('#guide').classList.add('off'); $('#evH').textContent = title; $('#evP').innerHTML = html; $('#evB').style.width = pct + '%'; $('#evT').textContent = sub; }
-function hideEvent() { $('#event').className = 'hud event'; $('#guide').classList.remove('off'); }
+function showEvent(kind, title, html, pct, sub) { const e = $('#event'); e.className = 'hud panel event on ' + kind; $('#guide').classList.add('off'); $('#evH').textContent = title; $('#evP').innerHTML = html; $('#evB').style.width = pct + '%'; $('#evT').textContent = sub; layoutFeed(); }
+function layoutFeed() { // the activity line sits under the taller of the two side panels
+  const r = $('#event').classList.contains('on') ? $('#event') : $('#guide'), h = Math.max($('#board').offsetHeight, r.offsetHeight);
+  stage.style.setProperty('--bh', h / stage.clientWidth * 100 + 'cqw');
+}
+function hideEvent() { $('#event').className = 'hud panel event'; $('#guide').classList.remove('off'); layoutFeed(); }
 let bannerT = 0;
-function banner(k, f, w, secs = 3) { $('#bnK').textContent = k; $('#bnF').textContent = f; $('#bnW').textContent = w; $('#banner').classList.add('on'); bannerT = secs; }
+function banner(k, f, w, secs = 3) { $('#card').classList.remove('on'); cardT = 0; $('#bnK').textContent = k; $('#bnF').textContent = f; $('#bnW').textContent = w; $('#banner').classList.add('on'); bannerT = secs; }
 let feedJoinT = 0;
 function feed(html, icon = 'book', isJoin = false) {
   if (isJoin) { const n = performance.now(); if (n - feedJoinT < 1500) return; feedJoinT = n; }
   const f = $('#feed'), d = document.createElement('div'); d.innerHTML = `<svg class="ico" viewBox="0 0 24 24">${ICONS[icon] || ICONS.book}</svg><span>${html}</span>`;
-  f.prepend(d); while (f.children.length > 3) f.lastChild.remove(); setTimeout(() => d.remove(), 9000);
+  f.prepend(d); while (f.children.length > 2) f.lastChild.remove(); setTimeout(() => d.remove(), 8000);
 }
 const cardQ = []; let cardT = 0;
 function showCard(p, sp, kg, rec, trophy) {
@@ -855,12 +858,12 @@ function showCard(p, sp, kg, rec, trophy) {
 }
 function nextCard(dt) {
   if (cardT > 0) { cardT -= dt; if (cardT <= 0) $('#card').classList.remove('on'); return; }
-  if (!cardQ.length || $('#card').classList.contains('on')) return;
+  if (!cardQ.length || bannerT > 0 || $('#card').classList.contains('on')) return;
   const c = cardQ.shift(), r = RAR[c.sp.r], el = $('#card');
-  el.className = 'hud card r' + c.sp.r;
-  el.innerHTML = `${c.rec ? `<div class="rec">${esc(t('record'))}</div>` : ''}<div class="who">${avHTML(c.p)}<span>${esc(t('caught', { u: c.p.name }))}</span></div>
-    <div class="row"><img src="${fishURL(c.sp)}" alt="" onerror="this.onerror=null;this.src=FishArt.dataURI(PondData.SPECIES.find(s=>s.id==='${c.sp.id}'))"><div><div class="fn">${esc(spName(c.sp))} ${fmtKg(c.kg)}</div>
-    <div class="ra"><b style="background:${r.color};color:${c.sp.r ? '#fff' : '#333'}">${'★'.repeat(Math.max(1, c.sp.r))} ${esc(r[cfg.lang])}</b>${c.trophy ? esc(t('trophy')) + ' · ' : ''}${esc(t('toBoard', { kg: fmtKg(c.kg) }))}</div></div></div>`;
+  el.className = 'hud card r' + c.sp.r; el.style.setProperty('--rc', r.color);
+  el.innerHTML = `${c.rec ? `<div class="rec">${esc(t('record'))}</div>` : ''}<div class="pic"><img src="${fishURL(c.sp)}" alt="" onerror="this.onerror=null;this.src=FishArt.dataURI(PondData.SPECIES.find(s=>s.id==='${c.sp.id}'))"></div>
+    <div class="tx"><div class="ra">${'★'.repeat(Math.max(1, c.sp.r))} ${esc(r[cfg.lang])}${c.trophy ? ' · ' + esc(t('trophy')) : ''}</div><div class="fn">${esc(spName(c.sp))}</div><div class="kg">${fmtKg(c.kg)}</div>
+    <div class="who">${avHTML(c.p)}<b>${esc(c.p.name)}</b></div></div>`;
   requestAnimationFrame(() => el.classList.add('on'));
   cardT = c.sp.r >= 4 ? 5.5 : c.sp.r >= 2 ? 4 : 3;
 }
@@ -868,17 +871,11 @@ let boardMode = 0, boardFlip = 12, lastKing = null;
 function renderBoard() {
   const all = [...players.values()];
   const list = boardMode === 0 ? all.filter(p => p.best).sort((a, b) => b.best.kg - a.best.kg) : all.filter(p => p.total > 0).sort((a, b) => b.total - a.total);
-  $('#boardT').textContent = boardMode === 0 ? L.biggest : L.total;
-  const top = list.slice(0, 3), val = p => boardMode === 0 ? p.best.kg : p.total;
-  const body = $('#boardBody');
-  if (!top.length) body.innerHTML = `<div class="empty">${esc(t('join', { kw: joinKw }))}</div>`;
-  else {
-    const p0 = top[0], sp0 = boardMode === 0 ? SP[p0.best.sid] : null;
-    const crownSVG = '<svg class="crown" viewBox="0 0 48 32"><path d="M4 28 L2 8 L14 18 L24 3 L34 18 L46 8 L44 28 Z" fill="#ffc93c" stroke="#5a3200" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="20" r="3.5" fill="#fe2c55"/></svg>';
-    body.innerHTML = `<div class="b1">${boardMode === 0 ? crownSVG : ''}${avHTML(p0)}<div>${boardMode === 0 ? `<div class="king">${esc(L.king)}</div>` : ''}<div class="nm">${esc(p0.name)}</div><div class="kg">${fmtKg(val(p0))}</div>${sp0 ? `<div class="sp"><img src="${fishURL(sp0)}" alt="">${esc(spName(sp0))}</div>` : `<div class="sp">${fmtN(p0.catches)} ${esc(L.caughtN)}</div>`}</div></div>` +
-      top.slice(1).map((p, i) => `<div class="brow"><span class="n">${i + 2}.</span>${avHTML(p)}<span class="nm">${esc(p.name)}</span><em>${fmtKg(val(p))}</em></div>`).join('');
-  }
-  stage.style.setProperty('--bh', $('#board').offsetHeight / stage.clientWidth * 100 + 'cqw');
+  $('#boardT').textContent = boardMode === 0 ? L.tabBig : L.tabTotal; $('#boardT2').textContent = boardMode === 0 ? L.tabTotal : L.tabBig;
+  const top = list.slice(0, 4), val = p => boardMode === 0 ? p.best.kg : p.total;
+  $('#boardBody').innerHTML = !top.length ? `<li class="empty">${esc(L.noCatch)}</li>` :
+    top.map((p, i) => `<li><i class="rk">${i + 1}</i>${avHTML(p)}<span class="nm">${esc(p.name)}</span>${boardMode === 0 ? `<img class="sp" src="${fishURL(SP[p.best.sid])}" alt="">` : ''}<b class="val">${fmtKg(val(p))}</b></li>`).join('');
+  layoutFeed();
   // medals on name tags
   const medal = ['#ffc93c', '#d8dde3', '#d08a4a'], ranked = new Map(list.slice(0, 3).map((p, i) => [p, i]));
   const king = all.filter(p => p.best).sort((a, b) => b.best.kg - a.best.kg)[0] || null;
@@ -1018,6 +1015,7 @@ if (STAGING) {
     <div class="g3 big"><button data-fill="10">+10 viewers</button><button data-fill="${SEATS}">Fill pond</button><button id="pClear">Empty pond</button>
     <button id="pGold" class="gold">Golden hour</button><button id="pBoss" class="vio">Boss</button><button id="pRain">Rain</button></div>
     <div class="g2" style="margin-top:6px"><button id="pBots" aria-pressed="${served ? mockOn : bots}">Demo crowd</button><button id="pSnd" aria-pressed="${sfx.on}">Sound</button></div>
+    <button id="pZones" style="width:100%;margin-top:6px" aria-pressed="${!$('#zones').hidden}">Show TikTok UI zones</button>
     <h3>Act as a viewer</h3>
     <div class="row"><input type="text" id="pWho" value="Tester" aria-label="Viewer name" style="flex:.8"><input type="text" id="pMsg" value="mancing" aria-label="Comment"><button id="pSay">Send</button></div>
     <div class="g3" style="margin-top:6px"><button id="pLike" class="hot">+50 likes</button><button id="pFollow">Follow</button><button id="pShare">Share</button></div>
@@ -1033,6 +1031,7 @@ if (STAGING) {
     const me = () => { const n = $('#pWho').value.trim() || 'Tester'; return { user: 'tester_' + n, nick: n }; };
     const on = (sel, f) => panel.querySelectorAll(sel).forEach(b => b.addEventListener('click', f));
     on('#pBots', e => { if (served && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'mock', on: !mockOn, rate: botRate })); else { bots = !bots; e.currentTarget.setAttribute('aria-pressed', bots); } });
+    on('#pZones', e => { const z = $('#zones'); z.hidden = !z.hidden; e.currentTarget.setAttribute('aria-pressed', !z.hidden); });
     on('#pSnd', e => { sfx.set(!sfx.on); e.currentTarget.setAttribute('aria-pressed', sfx.on); });
     $('#pRate').addEventListener('input', e => { botRate = +e.target.value; if (served && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'mock', on: mockOn, rate: botRate })); });
     on('[data-fill]', e => { const n = +e.currentTarget.dataset.fill; for (let i = 0; i < n; i++) { const nm = pick(BOT_NAMES) + (Math.random() * 99 | 0); handle({ type: 'comment', user: 'bot_' + nm, nick: nm, text: 'mancing' }); } });

@@ -292,7 +292,7 @@
       rain: 'Hujan turun · betok & gabus lagi lapar', night: 'Malam tiba · ikan malam muncul', dawn: 'Pagi tiba',
       seats: 'kursi', escapedShort: 'Lepas!', trophy: 'Ukuran jumbo!', waiting: 'antre', you: 'kamu', disconnected: 'Koneksi server terputus',
       dex: 'Koleksi', caughtN: 'tertangkap',
-      joinA: 'Komen', joinB: 'untuk ikut mancing!', guide: 'CARA MAIN', gJoin: 'ikut mancing', gLike: 'Like', gLikeD: 'Jam Emas', coins: 'koin',
+      joinA: 'Komen', joinB: 'untuk ikut', tabBig: 'Terbesar', tabTotal: 'Total', noCatch: 'Belum ada tangkapan. Siapa yang pertama?', guide: 'CARA MAIN', gifts: 'Gift', gJoin: 'ikut mancing', gLike: 'Like', gLikeD: 'Jam Emas', coins: 'koin',
       gBait: 'Umpan', gBait2: 'Umpan besar', gRod: 'Joran emas', gRain: 'Hujan ikan', gBoss: 'Monster!', king: 'Raja Kolam'
     },
     en: {
@@ -310,7 +310,7 @@
       rain: 'Rain · perch and snakehead are biting', night: 'Night falls · night fish appear', dawn: 'Morning',
       seats: 'seats', escapedShort: 'Got away!', trophy: 'Trophy size!', waiting: 'waiting', you: 'you', disconnected: 'Server connection lost',
       dex: 'Collection', caughtN: 'caught',
-      joinA: 'Comment', joinB: 'to start fishing!', guide: 'HOW TO PLAY', gJoin: 'join the pond', gLike: 'Likes', gLikeD: 'Golden hour', coins: 'coins',
+      joinA: 'Comment', joinB: 'to join', tabBig: 'Biggest', tabTotal: 'Total', noCatch: 'No catches yet. Who’s first?', guide: 'HOW TO PLAY', gifts: 'Gifts', gJoin: 'join the pond', gLike: 'Likes', gLikeD: 'Golden hour', coins: 'coins',
       gBait: 'Bait', gBait2: 'Big bait', gRod: 'Golden rod', gRain: 'Fish rain', gBoss: 'Monster!', king: 'Pond King'
     }
   };

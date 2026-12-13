@@ -28,10 +28,18 @@ The angler with the biggest fish is the **Raja Kolam** (Pond King): they wear a 
 
 **On screen**
 
-- A red **Komen mancing** button at the top tells new viewers how to join.
-- The **Cara main** card (top right) lists the comment, likes and every gift tier with its coin price. Event boxes (strike, team reel, Golden Hour, boss) take its place while they run.
-- Name tags sit beside each angler, over the grass, so the anglers stay visible.
-- The pond lives through the day: koi and goldfish cruise at the surface, dragonflies dart by day, fish leap out of the water, mist rises at dawn, fairy lights twinkle on the railing, and paper lanterns float on the water at night.
+The overlay is laid out around TikTok LIVE's own UI. TikTok draws the host badge and viewer count over the top ~11% of the video, and the chat, gift and like buttons over the bottom left. All game UI sits in the band between them:
+
+- **Join bar:** "Komen **mancing** untuk ikut", plus seats taken and the in-game clock.
+- **Stats strip:** the rare-fish meter (fills toward the boss), the like meter (fills toward Golden Hour) and the **Koleksi** count out of 119.
+- **Leaderboard** (left): top 4, flipping between *Terbesar* (biggest fish, with the fish shown) and *Total* every 12 seconds.
+- **Gift card** (right): likes and every gift tier with its coin price. Strike, team reel and boss boxes take its place while they run.
+- **Catch cards and big moments** appear in the middle of the screen, never under the chat. One line of activity (new species, new Raja Kolam) runs under the panels.
+- Name tags sit beside each angler, over the grass.
+
+In staging, **Show TikTok UI zones** in the test panel shades the areas TikTok covers, so you can check the layout before going live. The font (Nunito) ships in `public/fonts/`, so the overlay looks the same in OBS without internet.
+
+The pond lives through the day: koi and goldfish cruise at the surface, dragonflies dart by day, fish leap out of the water, mist rises at dawn, fairy lights twinkle on the railing, and paper lanterns float on the water at night.
 
 ## Two modes
 

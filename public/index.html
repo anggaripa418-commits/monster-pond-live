@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kolam Mancing LIVE</title>
 <meta name="claude:search" content="A 3D fishing pond overlay for TikTok LIVE where viewers comment to take a seat on a wooden boardwalk around a tropical pond and fish together. 119 hand-drawn species from tiny neon tetras and guppies to a lake monster boss, day and night with rain, golden hour from likes, gift bait upgrades, team reeling for legendary fish and a biggest-catch leaderboard. Vertical 9:16, three.js, in Indonesian, with a staging test panel and demo crowd.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,31 +15,35 @@
     <div id="fx" class="layer"></div>
 
     <header class="hud top">
-      <h1><svg class="ico rod" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 L38 6" stroke="#6b3d1f" stroke-width="5" stroke-linecap="round"/><path d="M8 40 L38 6" stroke="#c98a4b" stroke-width="2.5" stroke-linecap="round"/><path d="M38 6 Q44 22 40 30" stroke="#fff" stroke-width="1.5" fill="none"/><circle cx="40" cy="31" r="3.5" fill="#fe2c55" stroke="#13212b" stroke-width="1.5"/><circle cx="13" cy="34" r="4.5" fill="#3a4650" stroke="#13212b" stroke-width="1.5"/></svg><span id="title">KOLAM MANCING</span></h1>
-      <div class="cta" id="joinHint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="8" cy="11" r="1.4" fill="#fe2c55"/><circle cx="12" cy="11" r="1.4" fill="#fe2c55"/><circle cx="16" cy="11" r="1.4" fill="#fe2c55"/></svg><span id="joinA">Komen</span><b id="joinKw">mancing</b><span id="joinB">untuk ikut mancing!</span></div>
-      <div class="stats">
-        <div class="meter" id="rareM"><div class="lbl"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="#ffd23f"/></svg><span id="rareL">Ikan langka</span> <b id="rareN">0/20</b></div><div class="bar"><i id="rareB"></i></div></div>
-        <div class="meter" id="heartM"><div class="lbl"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#ff4f7b"/></svg><b id="heartN">0/3.000</b> <span id="heartL">like</span></div><div class="bar"><i id="heartB"></i></div></div>
-        <div class="clock"><svg class="ico" id="wx" viewBox="0 0 24 24"></svg><b id="clock">10:22</b></div>
+      <div class="panel joinbar" id="joinHint">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg>
+        <span class="jt"><span id="joinA">Komen</span> <b id="joinKw">mancing</b> <span id="joinB">untuk ikut</span></span>
+        <span class="seats" title="Kursi"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z" fill="currentColor"/></svg><b id="seatN">0/32</b><span id="queueN"></span></span>
+        <span class="clock"><svg class="ico" id="wx" viewBox="0 0 24 24"></svg><b id="clock">10:00</b></span>
+      </div>
+      <div class="panel stats">
+        <div class="meter" id="rareM"><div class="lbl"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="#b98cff"/></svg><span id="rareL">Ikan langka</span><b id="rareN">0/20</b></div><div class="bar"><i id="rareB"></i></div></div>
+        <div class="meter" id="heartM"><div class="lbl"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#ff5b85"/></svg><span id="heartL">like</span><b id="heartN">0/3.000</b></div><div class="bar"><i id="heartB"></i></div></div>
+        <div class="dex" id="dexP"><span id="dexL">Koleksi</span><b id="dexN">0/119</b></div>
       </div>
     </header>
 
-    <section class="hud board" id="board">
-      <h2><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h10v3h3v2a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.6 13 5 5 0 0 1 4 8V6h3zM6 8a3 3 0 0 0 1.2 2.4L7 8zm11 0l-.2 2.4A3 3 0 0 0 18 8z" fill="#ffc93c"/></svg><span id="boardT">Ikan terbesar</span></h2>
-      <div id="boardBody"></div>
+    <section class="hud panel board" id="board">
+      <div class="tabs"><b id="boardT">Ikan terbesar</b><span id="boardT2">Total berat</span></div>
+      <ol id="boardBody"></ol>
     </section>
     <div class="hud feed" id="feed"></div>
-    <section class="hud guide" id="guide"><h2 id="gT">CARA MAIN</h2><ul id="gL"></ul></section>
 
-    <section class="hud event" id="event" aria-live="polite">
+    <section class="hud panel guide" id="guide"><div class="tabs"><b id="gT">Gift</b></div><ul id="gL"></ul></section>
+    <section class="hud panel event" id="event" aria-live="polite">
       <h3 id="evH"></h3><p id="evP"></p><div class="bar"><i id="evB"></i></div><div class="sub" id="evT"></div>
     </section>
+
     <div class="hud banner" id="banner"><div class="k" id="bnK"></div><div class="f" id="bnF"></div><div class="w" id="bnW"></div></div>
     <div class="hud card" id="card"></div>
-    <div class="hud dex" id="dexP"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z" fill="#9fdcff"/></svg><span id="dexL">Koleksi</span><b id="dexN">0/119</b></div>
-    <div class="hud seats"><svg class="ico" viewBox="0 0 48 48"><path d="M8 40 L38 6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="31" r="4" fill="#fe2c55"/><path d="M38 6 Q44 22 40 28" stroke="#fff" stroke-width="1.5" fill="none"/></svg><b id="seatN">0/40</b><span id="queueN"></span></div>
     <div class="hud conn" id="conn" hidden></div>
     <div class="hud badge" id="badge" hidden>STAGING</div>
+    <div class="hud zones" id="zones" hidden><div class="z1">TikTok · host &amp; penonton</div><div class="z2">TikTok · komentar</div><div class="z3">TikTok · tombol &amp; gift</div></div>
   </main>
   <aside id="panel" hidden></aside>
 </div>
