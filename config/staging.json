@@ -4,7 +4,7 @@
   "mock": { "enabled": true, "rate": 1 },
   "client": {
     "lang": "id",
-    "seats": 40,
+    "seats": 32,
     "joinKeywords": ["mancing", "pancing", "ikut", "fish", "join"],
     "joinOnAnyComment": false,
     "idleMinutes": 3,

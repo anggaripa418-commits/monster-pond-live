@@ -40,7 +40,7 @@ for (const r of results) {
 await page.setViewportSize({ width: 1280, height: 800 });
 await page.evaluate(() => {
   const R = PondData.RARITY;
-  document.body.innerHTML = `<div id="sheet" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px;background:#0f3a40;font:700 14px system-ui;color:#fff;width:1280px;box-sizing:border-box">${PondData.SPECIES.map((s, i) => `<div style="background:#174b52;border-radius:12px;padding:8px;box-shadow:inset 0 0 0 3px ${R[s.r].color}"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(FishArt.svg(s))}" style="width:100%;display:block"><div>${i + 1}. ${s.names[0]} · ${s.names[1]}</div><div style="color:${R[s.r].color};font-size:12px">${R[s.r].en} · ${s.kg[0]}–${s.kg[1]} kg</div></div>`).join('')}</div>`;
+  document.body.innerHTML = `<div id="sheet" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:12px;background:#0f3a40;font:700 12px system-ui;color:#fff;width:1960px;box-sizing:border-box">${PondData.SPECIES.map((s, i) => `<div style="background:#174b52;border-radius:12px;padding:8px;box-shadow:inset 0 0 0 3px ${R[s.r].color}"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(FishArt.svg(s))}" style="width:100%;display:block"><div>${i + 1}. ${s.names[0]} · ${s.names[1]}</div><div style="color:${R[s.r].color};font-size:12px">${R[s.r].en} · ${s.kg[0]}–${s.kg[1]} kg</div></div>`).join('')}</div>`;
 });
 await page.waitForTimeout(300);
 await page.locator('#sheet').screenshot({ path: path.join(out, '_sheet.png') });

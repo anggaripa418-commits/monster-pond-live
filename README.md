@@ -1,14 +1,14 @@
 # Kolam Mancing LIVE
 
-An interactive fishing pond for TikTok LIVE, built with three.js. Viewers comment to take a seat on the boardwalk and fish together. There are 32 species, from the tiny seluang to the Monster danau. The overlay is 9:16, in Indonesian by default, with English as an option.
+An interactive fishing pond for TikTok LIVE, built with three.js. Viewers comment to take a seat on the boardwalk and fish together. There are **119 species**, from neon tetras and guppies to koi, arowanas, giant catfish, seven legendary fish and the Monster danau. The overlay is 9:16, in Indonesian by default, with English as an option.
 
-![All 32 fish](public/assets/fish/_sheet.png)
+![All 119 fish](public/assets/fish/_sheet.png)
 
 ## How viewers play
 
 | Viewer does | What happens |
 |---|---|
-| Comments **mancing** (or `pancing`, `ikut`, `fish`) | Takes a seat on the boardwalk (40 seats, then a queue) and fishes automatically. |
+| Comments **mancing** (or `pancing`, `ikut`, `fish`) | Takes a seat on the boardwalk (32 seats, then a queue) and fishes automatically. |
 | Taps likes | Their own fish bites sooner. Everyone's likes fill the **heart meter** → **Golden Hour** (bites 2× faster, more rare fish). |
 | Rose (1 coin) / 5+ coins | Fragrant bait: luck +1 / +2 for 5 casts, and an instant bite. |
 | 30+ coins | **Golden rod** for 3 minutes: best luck, fish 25% heavier. |
@@ -20,11 +20,18 @@ An interactive fishing pond for TikTok LIVE, built with three.js. Viewers commen
 
 - **Common, Uncommon, Rare** fish land automatically. Rare catches fill the **Rare fish** meter. When it's full, the boss appears.
 - **Epic:** the angler sees **TARIK!** and has 10 seconds to comment. If they make it, they land the fish +15% heavier. If not, it's a 45% chance.
-- **Legendary:** the whole chat types **tarik** (or `reel`) to pull together. The helpers share 30% of the weight.
+- **Legendary** (9 fish, such as Ikan dewa, Ikan api phoenix and Ikan arwana kaisar): the whole chat types **tarik** (or `reel`) to pull together. The helpers share 30% of the weight.
 - **Monster danau (boss):** comments throw harpoons from each angler's rod, likes do damage, and gifts hit hard. When it's defeated, everyone shares its weight according to the damage they did.
-- **Day and night, and rain:** the in-game clock runs a full day (24 real minutes in production). Night brings catfish, eels and the **Ikan arwana hantu** (night only). Rain makes snakehead and climbing perch bite. The **Ikan mas naga** only bites with luck 2+ (gift bait).
+- **Day and night, and rain:** the in-game clock runs a full day (24 real minutes in production). Night brings catfish, eels and the **Ikan arwana hantu** (night only). Rain makes snakehead and climbing perch bite. Night brings Ikan raja laut and Ikan bulan purnama too, and rain brings Ikan pelangi suci. The **Ikan mas naga**, **Ikan api phoenix** and **Ikan arwana kaisar** only bite with luck 2+ (gift bait).
 
-The leaderboard switches between **Ikan terbesar** (biggest fish) and **Total berat** (total weight) every 12 seconds. New species, joins and gifts show in the feed. Uncommon or better catches, trophy sizes and records pop up as a catch card.
+The angler with the biggest fish is the **Raja Kolam** (Pond King): they wear a gold crown on the boardwalk and their name tag turns gold. The leaderboard switches between **Ikan terbesar** (biggest fish) and **Total berat** (total weight) every 12 seconds. New species, joins and gifts show in the feed. Uncommon or better catches, trophy sizes and records pop up as a catch card. The **Koleksi** counter shows how many of the 119 species the stream has caught.
+
+**On screen**
+
+- A red **Komen mancing** button at the top tells new viewers how to join.
+- The **Cara main** card (top right) lists the comment, likes and every gift tier with its coin price. Event boxes (strike, team reel, Golden Hour, boss) take its place while they run.
+- Name tags sit beside each angler, over the grass, so the anglers stay visible.
+- The pond lives through the day: koi and goldfish cruise at the surface, dragonflies dart by day, fish leap out of the water, mist rises at dawn, fairy lights twinkle on the railing, and paper lanterns float on the water at night.
 
 ## Two modes
 

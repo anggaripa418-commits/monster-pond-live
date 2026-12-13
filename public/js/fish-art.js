@@ -22,15 +22,19 @@
     const ty = x => { const u = Math.max(0, Math.min(1, (x - T) / L)); return CY - (tailH + (half - tailH) * Math.pow(Math.sin(Math.PI * Math.pow(u, .85)), .9)); };
     const by = x => 2 * CY - ty(x);
     const body = `M${N},${noseY} C${N - L * .03},${CY - half * .45} ${N - L * .2},${CY - half} ${peak},${CY - half} C${T + L * .28},${CY - half} ${T + L * .1},${CY - tailH} ${T},${CY - tailH} L${T},${CY + tailH} C${T + L * .1},${CY + tailH} ${T + L * .28},${CY + half * belly} ${peak},${CY + half * belly} C${N - L * .2},${CY + half * belly} ${N - L * .03},${CY + half * .5} ${N},${noseY + 2} Z`;
-    const TL = eel ? 0 : Math.max(55, Math.min(115, hh * .85)), TH = Math.max(48, Math.min(135, hh * .8));
+    let TL = eel ? 0 : Math.max(55, Math.min(115, hh * .85)), TH = Math.max(48, Math.min(135, hh * .8));
+    if (a.tail === 'fan' || a.tail === 'veil') TL = Math.min(TL * (a.tail === 'veil' ? 1.15 : 1), (T - 8) / 1.6);  // keep long tails inside the canvas
+    if (a.tail === 'veil') TH = Math.min(TH * 1.1, 112);
     const tails = {
       fork: `M${T + 8},${CY - tailH} L${T - TL},${CY - TH} Q${T - TL * .42},${CY} ${T - TL},${CY + TH} L${T + 8},${CY + tailH} Z`,
       round: `M${T + 8},${CY - tailH} C${T - TL * .55},${CY - TH * .95} ${T - TL * 1.1},${CY - TH * .55} ${T - TL * 1.05},${CY} C${T - TL * 1.1},${CY + TH * .55} ${T - TL * .55},${CY + TH * .95} ${T + 8},${CY + tailH} Z`,
       square: `M${T + 8},${CY - tailH} L${T - TL * .85},${CY - TH * .8} Q${T - TL * .95},${CY} ${T - TL * .85},${CY + TH * .8} L${T + 8},${CY + tailH} Z`,
       fan: `M${T + 8},${CY - tailH} C${T - TL * .45},${CY - TH * 1.15} ${T - TL * 1.55},${CY - TH * 1.05} ${T - TL * 1.35},${CY - TH * .2} Q${T - TL * .85},${CY} ${T - TL * 1.35},${CY + TH * .2} C${T - TL * 1.55},${CY + TH * 1.05} ${T - TL * .45},${CY + TH * 1.15} ${T + 8},${CY + tailH} Z`,
-      shark: `M${T + 8},${CY - tailH} L${T - TL * 1.25},${CY - TH * 1.05} Q${T - TL * .45},${CY - TH * .1} ${T - TL * .7},${CY + TH * .6} L${T + 8},${CY + tailH} Z`
+      shark: `M${T + 8},${CY - tailH} L${T - TL * 1.25},${CY - TH * 1.05} Q${T - TL * .45},${CY - TH * .1} ${T - TL * .7},${CY + TH * .6} L${T + 8},${CY + tailH} Z`,
+      veil: `M${T + 8},${CY - tailH} C${T - TL * .5},${CY - TH * 1.25} ${T - TL * 1.45},${CY - TH * 1.05} ${T - TL * 1.6},${CY - TH * .25} C${T - TL * 1.3},${CY + TH * .1} ${T - TL * 1.6},${CY + TH * .7} ${T - TL * 1.35},${CY + TH * 1.3} C${T - TL * .9},${CY + TH * 1.35} ${T - TL * .3},${CY + TH * .8} ${T + 8},${CY + tailH} Z`
     };
-    const tailRays = (k) => Array.from({ length: k }, (_, i) => { const yy = CY + (i - (k - 1) / 2) * (TH * 1.5 / k); return `M${T},${CY + (yy - CY) * .15} L${T - TL * .85},${yy}`; }).join(' ');
+    const tc = a.tc || fin;
+    const tailRays = (k) => Array.from({ length: k }, (_, i) => { const yy = CY + (i - (k - 1) / 2) * (TH * 1.5 / k); return `M${T},${CY + (yy - CY) * .15} L${T - TL * (a.tail === 'veil' ? 1.3 : .85)},${yy + (a.tail === 'veil' ? TH * .15 : 0)}`; }).join(' ');
 
     // fins drawn behind the body
     let back = '', front = '';
@@ -43,7 +47,7 @@
     const rays = (x1, x2, hgt, n = 5) => Array.from({ length: n }, (_, i) => { const x = x1 + (x2 - x1) * (i + .5) / n; return `M${x},${ty(x) + 4} L${x + (x2 - x1) * .12},${ty(x) - hgt * .75}`; }).join(' ');
     if (eel) {
       back += finPath(`M${T + L * .6},${ty(T + L * .6) + 5} C${T + L * .35},${ty(T + L * .35) - half * .4} ${T + L * .08},${CY - half * .45} ${T - 16},${CY} C${T + L * .08},${CY + half * .45} ${T + L * .35},${by(T + L * .35) + half * .4} ${T + L * .55},${by(T + L * .55) - 5} Z`, fin, finA, Array.from({ length: 14 }, (_, i) => { const x = T + L * (.02 + i * .04); return `M${x},${ty(x) + 3} L${x - 4},${ty(x) - half * .3} M${x},${by(x) - 3} L${x - 4},${by(x) + half * .3}`; }).join(' '));
-    } else if (!a.knife && a.tail !== 'none') back += finPath(tails[a.tail || 'fork'], fin, finA, tailRays(5));
+    } else if (!a.knife && a.tail !== 'none') back += finPath(tails[a.tail || 'fork'], tc, finA, tailRays(a.tail === 'veil' ? 9 : 5));
     const d = a.dorsal || 'low';
     if (d === 'low') back += finPath(dor(T + L * .38, T + L * .62, half * .55), fin, finA, rays(T + L * .38, T + L * .62, half * .5));
     if (d === 'tall') back += finPath(dor(T + L * .4, T + L * .6, half * 1.05), fin, finA, rays(T + L * .4, T + L * .6, half));
@@ -60,11 +64,17 @@
       back += `<path d="${r}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="${r}" stroke="#fff3ea" stroke-width="3.5" stroke-linecap="round"/>`;
       back += finPath(dor(T + L * .2, T + L * .7, half * .45), fin, .55);
     }
+    if (d === 'sail') { const h2 = Math.min(half * 1.25, CY - half - 6); back += finPath(dor(T + L * .14, T + L * .66, h2), fin, finA, rays(T + L * .14, T + L * .66, h2, 9)); }
     if (a.adipose) back += finPath(dor(T + L * .12, T + L * .22, half * .35));
     // belly fins
     const anal = a.knife ? `M${T + 6},${CY} C${T + L * .15},${CY + half * 1.3} ${T + L * .5},${CY + half * 1.35} ${T + L * .66},${by(T + L * .66) - 6} Z`
       : eel ? '' : `M${T + L * .12},${by(T + L * .12) - 5} C${T + L * .16},${by(T + L * .12) + half * .5} ${T + L * .24},${by(T + L * .2) + half * .55} ${T + L * .3},${by(T + L * .3) - 5} Z`;
-    if (anal) back += finPath(anal, fin, finA, a.knife ? Array.from({ length: 12 }, (_, i) => { const x = T + L * (.05 + i * .05); return `M${x},${by(x) - 4} L${x - 6},${by(x) + half * .6}`; }).join(' ') : '');
+    if (a.anal === 'sail' || a.anal === 'veil') {
+      const ah = Math.min(half * (a.anal === 'veil' ? 1.35 : 1), H - CY - half - 6), x1 = T + L * .06, x2 = T + L * .5;
+      const dx = a.anal === 'veil' ? -L * .12 : 0;
+      back += finPath(`M${x2},${by(x2) - 6} C${x2 - L * .1},${by(x2) + ah * .9} ${x1 + L * .1 + dx},${by(x1) + ah * 1.05} ${x1 + dx},${by(x1) + ah * .8} L${x1},${by(x1) - 5} Z`, a.anal === 'veil' ? tc : fin, finA,
+        Array.from({ length: 8 }, (_, i) => { const x = x1 + (x2 - x1) * (i + .5) / 8; return `M${x},${by(x) - 2} L${x - L * .04 + dx * .5},${by(x) + ah * .7}`; }).join(' '));
+    } else if (anal) back += finPath(anal, fin, finA, a.knife ? Array.from({ length: 12 }, (_, i) => { const x = T + L * (.05 + i * .05); return `M${x},${by(x) - 4} L${x - 6},${by(x) + half * .6}`; }).join(' ') : '');
     if (!eel) back += finPath(`M${T + L * .5},${by(T + L * .5) - 6} L${T + L * .46},${by(T + L * .5) + half * .42} L${T + L * .58},${by(T + L * .58) - 4} Z`);
     if (a.threads) back += `<path d="M${T + L * .62},${by(T + L * .62) - 6} C${T + L * .5},${CY + half * 1.4} ${T + L * .2},${CY + half * 1.5} ${T},${CY + half * 1.7}" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${T + L * .62},${by(T + L * .62) - 6} C${T + L * .5},${CY + half * 1.4} ${T + L * .2},${CY + half * 1.5} ${T},${CY + half * 1.7}" stroke="${fin}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
     if (a.dorsal === 'flame' || a.tail === 'fan') back += finPath(`M${T + L * .55},${by(T + L * .55) - 6} C${T + L * .45},${CY + half * 1.6} ${T + L * .3},${CY + half * 1.5} ${T + L * .25},${by(T + L * .3)} Z`, fin, .7);
@@ -88,12 +98,18 @@
     if (a.pattern === 'koi') {
       for (let i = 0; i < 5; i++) pat += `<path d="M${f1(T + L * (.12 + i * .15))},${f1(CY - half * (.6 + R() * .5))} c${f1(20 + R() * 30)},${f1(-10 + R() * 10)} ${f1(40 + R() * 30)},${f1(20 + R() * 30)} ${f1(10 + R() * 20)},${f1(40 + R() * 30)} c${f1(-20 - R() * 20)},${f1(10)} ${f1(-40)},${f1(-30 - R() * 20)} ${f1(-30)},${f1(-60)} Z" fill="${pc}" opacity=".95"/>`;
       pat += `<ellipse cx="${N - L * .12}" cy="${CY - half * .45}" rx="${L * .09}" ry="${half * .35}" fill="${pc}"/>`;
-      for (let i = 0; i < 3; i++) pat += `<ellipse cx="${f1(T + L * (.3 + R() * .4))}" cy="${f1(CY - half * (.2 + R() * .5))}" rx="${f1(8 + R() * 8)}" ry="${f1(5 + R() * 4)}" fill="#1b1b1b" opacity=".85"/>`;
+      for (let i = 0; i < (a.koiK ?? 3); i++) pat += `<ellipse cx="${f1(T + L * (.2 + R() * .55))}" cy="${f1(CY - half * (.2 + R() * .5))}" rx="${f1(8 + R() * 8)}" ry="${f1(5 + R() * 4)}" fill="#1b1b1b" opacity=".85"/>`;
     }
+    if (a.pattern === 'neon') {
+      pat += `<path d="M${T},${CY - half * .1} L${N - L * .22},${CY - half * .22}" stroke="${pc}" stroke-width="${Math.max(6, half * .22)}" stroke-linecap="round"/><path d="M${T},${CY - half * .1} L${N - L * .22},${CY - half * .22}" stroke="#fff" stroke-width="${Math.max(2, half * .06)}" opacity=".7" stroke-linecap="round"/>`;
+      if (a.pc2) pat += `<path d="M${T - 10},${CY + half * .45} L${T + L * .55},${CY + half * .45}" stroke="${a.pc2}" stroke-width="${half * .5}"/>`;
+    }
+    if (a.pattern === 'hstripes') for (let i = 0; i < 4; i++) { const y = CY - half * .6 + i * half * .42; pat += `<path d="M${T},${y} C${T + L * .3},${y - 8} ${T + L * .55},${y + 8} ${N - L * .2},${y - 4}" stroke="${pc}" stroke-width="${Math.max(4, half * .12)}" fill="none" opacity=".85" stroke-linecap="round"/>`; }
     if (a.pattern === 'chevrons') for (let i = 0; i < 7; i++) { const x = T + L * (.1 + i * .1); pat += `<path d="M${x},${CY - half} L${x + 16},${CY - half * .1} L${x},${CY + half * .7}" stroke="${pc}" stroke-width="${L * .035}" fill="none" opacity=".7" stroke-linejoin="round"/>`; }
     if (a.pattern === 'marble') for (let i = 0; i < 22; i++) pat += `<path d="M${f1(T + L * R())},${f1(CY + (R() - .5) * hh)} q${f1(10 + R() * 20)},${f1(-8 - R() * 8)} ${f1(30 + R() * 20)},0 q${f1(-10)},${f1(10)} ${f1(-30)},${f1(6)} Z" fill="${pc}" opacity=".45"/>`;
     if (a.pattern === 'scutes') for (let i = 0; i < 11; i++) { const x = T + L * (.08 + i * .07); pat += `<path d="M${x},${ty(x) + 10} l7,-7 l7,7 l-7,7 Z" fill="${pc}" stroke="${INK}" stroke-width="1.5"/><path d="M${x},${CY + 2} l6,-6 l6,6 l-6,6 Z" fill="${pc}" opacity=".85"/>`; }
 
+    if (a.tailspot) { const r0 = Math.max(9, half * .22); pat += `<circle cx="${T + L * .07}" cy="${CY - half * .05}" r="${r0}" fill="#ff8a1a" opacity=".95"/><circle cx="${T + L * .07}" cy="${CY - half * .05}" r="${r0 * .62}" fill="#141414"/>`; }
     // head
     const gx = N - L * (a.flathead ? .24 : .21), ex = N - L * (a.snout ? .2 : .1), ey = CY - half * (a.eyeLow ? -.02 : .14) + (a.mouth === 'up' ? -half * .12 : 0);
     const er = Math.max(7, Math.min(17, half * .17)) * (a.eye || 1);
@@ -106,6 +122,12 @@
     } else {
       head += `<path d="M${N - 2},${noseY + 2} q-${L * .05},${a.mouth === 'up' ? -6 : 6} -${L * .08},${a.mouth === 'up' ? -2 : 4}" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
       if (a.teeth) for (let i = 0; i < 4; i++) head += `<path d="M${N - 8 - i * 9},${noseY + 4} l3,6 l4,-6" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;
+    }
+    let hump = '';
+    if (a.hump) {
+      const hc = a.humpC || a.c2, cx0 = N - L * .14, cy0 = CY - half * .78, r0 = Math.max(16, half * .34);
+      const bl = [[0, 0, 1], [-.75, .25, .8], [.7, .35, .7], [-.2, .5, .75], [.35, -.15, .7]].map(([dx, dy, k]) => [cx0 + dx * r0, cy0 + dy * r0, r0 * k]);
+      hump = bl.map(([x, y, r]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${hc}" stroke="${INK}" stroke-width="4"/>`).join('') + bl.map(([x, y, r]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r - 2.6)}" fill="${hc}"/>`).join('') + `<ellipse cx="${f1(cx0 - r0 * .2)}" cy="${f1(cy0 - r0 * .35)}" rx="${f1(r0 * .5)}" ry="${f1(r0 * .22)}" fill="#fff" opacity=".35"/>`;
     }
     const glowEye = a.glow && a.ghost;
     head += `<circle cx="${ex}" cy="${ey}" r="${er}" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${ex + er * .2}" cy="${ey}" r="${er * .6}" fill="${glowEye ? '#00d4ff' : '#111'}"/><circle cx="${ex + er * .4}" cy="${ey - er * .3}" r="${er * .22}" fill="#fff"/>`;
@@ -134,12 +156,12 @@
       defs += `<filter id="gl-${id}" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feFlood flood-color="${a.glow}" flood-opacity=".85"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
       for (let i = 0; i < 9; i++) { const x = 40 + R() * 430, y = 30 + R() * 260, s = 5 + R() * 9; glow += `<path d="M${f1(x)},${f1(y - s)} L${f1(x + s * .3)},${f1(y - s * .3)} L${f1(x + s)},${f1(y)} L${f1(x + s * .3)},${f1(y + s * .3)} L${f1(x)},${f1(y + s)} L${f1(x - s * .3)},${f1(y + s * .3)} L${f1(x - s)},${f1(y)} L${f1(x - s * .3)},${f1(y - s * .3)} Z" fill="#fff" opacity=".9"/>`; }
     }
-    const op = a.ghost ? ' opacity=".93"' : '';
+    const op = a.alpha ? ` opacity="${a.alpha}"` : a.ghost ? ' opacity=".93"' : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${defs}</defs>
 <g${a.glow ? ` filter="url(#gl-${id})"` : ''}${op}>${back}${wh}
 <path d="${body}" fill="url(#${gid})"/>
 <g clip-path="url(#${cid})">${pat}<ellipse cx="${peak}" cy="${CY - half * .55}" rx="${L * .38}" ry="${half * .22}" fill="#fff" opacity=".22"/><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${sid})"/></g>
-<path d="${body}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>${head}${front}</g>${glow}</svg>`;
+<path d="${body}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>${hump}${head}${front}</g>${glow}</svg>`;
   }
 
   function ray(sp, R) {
