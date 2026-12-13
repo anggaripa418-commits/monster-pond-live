@@ -1,14 +1,22 @@
 {
-  "name": "monster-pond-live",
-  "version": "1.0.0",
-  "description": "TikTok LIVE interactive fishing pond (three.js) with a local event bridge",
+  "name": "ho-cau-ca-live",
+  "version": "2.0.0",
+  "description": "TikTok LIVE interactive fishing pond (three.js): viewers comment to fish, likes start Golden Hour, gifts upgrade bait or summon the lake monster.",
   "type": "module",
-  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=18" },
   "scripts": {
-    "start": "node server.js"
+    "staging": "node server/server.js --mode=staging",
+    "production": "node server/server.js --mode=production",
+    "start": "node server/server.js --mode=production",
+    "reset:production": "node server/server.js --mode=production --reset",
+    "assets": "node scripts/build-fish-assets.mjs"
   },
   "dependencies": {
     "tiktok-live-connector": "2.6.0",
     "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "port": 8787,
+  "tiktokUsername": "",
+  "mock": { "enabled": true, "rate": 1 },
+  "client": {
+    "lang": "vi",
+    "seats": 40,
+    "joinKeywords": ["câu", "cau", "mancing", "fish", "join"],
+    "joinOnAnyComment": false,
+    "idleMinutes": 3,
+    "heartGoal": 600,
+    "rareGoal": 6,
+    "goldenSeconds": 40,
+    "dayMinutes": 8,
+    "startHour": 9,
+    "biteMin": 4,
+    "biteMax": 10,
+    "teamSeconds": 22,
+    "bossSeconds": 75,
+    "bossBaseHp": 800,
+    "cardMinRarity": 1,
+    "sound": false,
+    "renderScale": 1,
+    "maxFps": 60
+  }
+}
