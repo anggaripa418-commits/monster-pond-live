@@ -1,8 +1,8 @@
 # Kolam Mancing LIVE
 
-An interactive fishing pond for TikTok LIVE, built with three.js. Viewers comment to take a seat on the boardwalk and fish together. There are **119 species**, from neon tetras and guppies to koi, arowanas, giant catfish, seven legendary fish and the Monster danau. The overlay is 9:16, in Indonesian by default, with English as an option.
+An interactive fishing pond for TikTok LIVE, built with three.js. Viewers comment to take a seat on the boardwalk and fish together. There are **200 species**, from neon tetras and guppies to koi, arowanas, giant catfish, twenty legendary fish and the Monster danau. The overlay is 9:16, in Indonesian by default, with English as an option.
 
-![All 119 fish](public/assets/fish/_sheet.png)
+![Custom fish illustrations](preview/08-koleksi.png)
 
 ## How viewers play
 
@@ -20,22 +20,22 @@ An interactive fishing pond for TikTok LIVE, built with three.js. Viewers commen
 
 - **Common, Uncommon, Rare** fish land automatically. Rare catches fill the **Rare fish** meter. When it's full, the boss appears.
 - **Epic:** the angler sees **TARIK!** and has 10 seconds to comment. If they make it, they land the fish +15% heavier. If not, it's a 45% chance.
-- **Legendary** (9 fish, such as Ikan dewa, Ikan api phoenix and Ikan arwana kaisar): the whole chat types **tarik** (or `reel`) to pull together. The helpers share 30% of the weight.
+- **Legendary** (20 fish, such as Ikan dewa, Ikan api phoenix and Ikan arwana kaisar): the whole chat types **tarik** (or `reel`) to pull together. The helpers share 30% of the weight.
 - **Monster danau (boss):** comments throw harpoons from each angler's rod, likes do damage, and gifts hit hard. When it's defeated, everyone shares its weight according to the damage they did.
 - **Day and night, and rain:** the in-game clock runs a full day (24 real minutes in production). Night brings catfish, eels and the **Ikan arwana hantu** (night only). Rain makes snakehead and climbing perch bite. Night brings Ikan raja laut and Ikan bulan purnama too, and rain brings Ikan pelangi suci. The **Ikan mas naga**, **Ikan api phoenix** and **Ikan arwana kaisar** only bite with luck 2+ (gift bait).
 
-The angler with the biggest fish is the **Raja Kolam** (Pond King): they wear a gold crown on the boardwalk and their name tag turns gold. The leaderboard switches between **Ikan terbesar** (biggest fish) and **Total berat** (total weight) every 12 seconds. New species, joins and gifts show in the feed. Uncommon or better catches, trophy sizes and records pop up as a catch card. The **Koleksi** counter shows how many of the 119 species the stream has caught.
+The angler with the biggest fish is the **Raja Kolam** (Pond King): they wear a gold crown on the boardwalk and their name tag turns gold. The leaderboard switches between **Ikan terbesar** (biggest fish) and **Total berat** (total weight) every 12 seconds. New species, joins and gifts show in the feed. Uncommon or better catches, trophy sizes and records pop up as a catch card. The **Koleksi** counter shows how many of the 200 species the stream has caught.
 
 **On screen**
 
 The overlay is laid out around TikTok LIVE's own UI. TikTok draws the host badge and viewer count over the top ~11% of the video, and the chat, gift and like buttons over the bottom left. All game UI sits in the band between them:
 
 - **Join bar:** "Komen **mancing** untuk ikut", plus seats taken and the in-game clock.
-- **Stats strip:** the rare-fish meter (fills toward the boss), the like meter (fills toward Golden Hour) and the **Koleksi** count out of 119.
+- **Stats strip:** the rare-fish meter (fills toward the boss), the like meter (fills toward Golden Hour) and the **Koleksi** count out of 200.
 - **Leaderboard** (left): top 4, flipping between *Terbesar* (biggest fish, with the fish shown) and *Total* every 12 seconds.
 - **Gift card** (right): likes and every gift tier with its coin price. Strike, team reel and boss boxes take its place while they run.
 - **Catch cards and big moments** appear in the middle of the screen, never under the chat. One line of activity (new species, new Raja Kolam) runs under the panels.
-- Name tags sit beside each angler, over the grass.
+- Name tags follow seat order. When one bank fills up, its extra names rotate every five seconds to keep chat clear. The king and active event owners keep their places.
 
 In staging, **Show TikTok UI zones** in the test panel shades the areas TikTok covers, so you can check the layout before going live. The font (Nunito) ships in `public/fonts/`, so the overlay looks the same in OBS without internet.
 
@@ -89,9 +89,25 @@ npm run reset:production
 
 The bridge uses the unofficial [tiktok-live-connector](https://www.npmjs.com/package/tiktok-live-connector) library.
 
+## Galeri ikan and overlay checks
+
+In staging, choose **Buka galeri** to search all 200 species by English name, Indonesian name or ID. Use **Ikan baru** for the 81 additions. The gallery shows time restrictions, minimum luck and weather bonuses. Filter by rarity, then select a fish to force the test viewer’s next bite. Selecting Monster Danau starts the boss event. Press Escape to close the gallery. [Gallery preview](preview/10-galeri.png)
+
+Before the first catch, **Kenali ikan** cycles through the species every eight seconds. Catch cards pause during Strike, Team Reel and boss events.
+
+To check the overlay, install the development dependencies and Playwright Chromium, start staging, then run the following command with the URL printed by the server. The test uses a separate browser context with the WebSocket disabled. It checks the catalogue, event transitions, language switching and mobile layout.
+
+```bash
+node scripts/check-overlay.mjs http://localhost:8787/
+```
+
 ## Fish art
 
-All fish are drawn by `public/js/fish-art.js` from the parameters in `public/js/data.js` (colours, body shape, fins, pattern, whiskers, glow). The PNGs in `public/assets/fish/` are already generated. To change a fish or add one, edit its entry in `data.js` and regenerate:
+The overlay uses 28 custom PNGs, including all 20 Legendary fish, from `public/assets/fish/custom/`. Legendary fish are registered automatically. To add another custom sprite for a different tier, save a transparent 512×320 image facing right and register its ID in `customFish` in `public/js/game.js`. Missing images fall back to the base sprite, then to FishArt. Regenerating assets leaves the custom folder intact.
+
+Showa koi, platinum koi, redtail, super red arowana, goldfish and oranda have 3D models for swimming and jumping. The lake monster has a separate segmented model.
+
+The base sprites are drawn by `public/js/fish-art.js` from the parameters in `public/js/data.js` (colours, body shape, fins, pattern, whiskers, glow). The PNGs in `public/assets/fish/` are already generated. To change a fish or add one, edit its entry in `data.js` and regenerate:
 
 ```bash
 npx playwright install chromium
@@ -112,7 +128,7 @@ public/            the overlay (index.html, css, js, vendor/three.min.js, assets
   js/fish-art.js   fish drawing generator
   js/game.js       game engine
 server/server.js   web server, TikTok bridge, mock crowd, saved sessions
-scripts/           build-fish-assets.mjs
+scripts/           build-fish-assets.mjs, check-overlay.mjs
 ```
 
 Other bridges can drive the game. Send JSON to the page's WebSocket at `/ws`, or call `window.HoCauCa.event({...})`:
