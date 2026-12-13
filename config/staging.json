@@ -3,9 +3,9 @@
   "tiktokUsername": "",
   "mock": { "enabled": true, "rate": 1 },
   "client": {
-    "lang": "vi",
+    "lang": "id",
     "seats": 40,
-    "joinKeywords": ["câu", "cau", "mancing", "fish", "join"],
+    "joinKeywords": ["mancing", "pancing", "ikut", "fish", "join"],
     "joinOnAnyComment": false,
     "idleMinutes": 3,
     "heartGoal": 600,

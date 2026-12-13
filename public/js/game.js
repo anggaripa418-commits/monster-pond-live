@@ -1,4 +1,4 @@
-/* Hồ Câu Cá LIVE — game engine. Needs three.js (global THREE), data.js and fish-art.js. */
+/* Kolam Mancing LIVE — game engine. Needs three.js (global THREE), data.js and fish-art.js. */
 (async () => {
 'use strict';
 const D = window.PondData, ART = window.FishArt, RAR = D.RARITY, SPECIES = D.SPECIES;
@@ -12,7 +12,7 @@ const seeded = seed => { let s = hash(seed) || 1; return () => ((s = Math.imul(s
 
 /* ================= config ================= */
 const DEF = {
-  mode: 'production', lang: 'vi', seats: 40, joinKeywords: ['câu', 'cau', 'mancing', 'fish', 'join'], joinOnAnyComment: false,
+  mode: 'production', lang: 'id', seats: 40, joinKeywords: ['mancing', 'pancing', 'ikut', 'fish', 'join'], joinOnAnyComment: false,
   idleMinutes: 5, heartGoal: 3000, rareGoal: 20, goldenSeconds: 60, dayMinutes: 24, startHour: 9, biteMin: 9, biteMax: 20,
   cardMinRarity: 1, bossSeconds: 90, bossBaseHp: 1500, teamSeconds: 22, sound: true, renderScale: 1, ws: 'auto', bots: false, botRate: 1
 };
@@ -29,10 +29,10 @@ $('#badge').hidden = !STAGING;
 /* ================= i18n ================= */
 let L, LI, LOC, nfCache = {};
 function setLang(lang) {
-  cfg.lang = D.T[lang] ? lang : 'vi'; L = D.T[cfg.lang]; LI = D.LANG_IDX[cfg.lang]; LOC = D.LOCALE[cfg.lang]; nfCache = {};
+  cfg.lang = D.T[lang] ? lang : 'id'; L = D.T[cfg.lang]; LI = D.LANG_IDX[cfg.lang]; LOC = D.LOCALE[cfg.lang]; nfCache = {};
   document.documentElement.lang = cfg.lang;
   $('#title').textContent = L.title;
-  const kw = cfg.joinKeywords.find(k => ({ vi: /câu|cau/, id: /mancing|pancing/, en: /fish|join|cast/ }[cfg.lang] || /./).test(k)) || cfg.joinKeywords[0];
+  const kw = cfg.joinKeywords.find(k => ({ id: /mancing|pancing/, en: /fish|join|cast/ }[cfg.lang] || /./).test(k)) || cfg.joinKeywords[0];
   $('#joinHint').textContent = t('join', { kw });
   $('#rareL').textContent = L.rare; $('#heartL').textContent = L.hearts;
   boardDirty = true;
@@ -742,7 +742,7 @@ function renderBoard() {
   $('#boardT').textContent = boardMode === 0 ? L.biggest : L.total;
   const top = list.slice(0, 3), val = p => boardMode === 0 ? p.best.kg : p.total;
   const body = $('#boardBody');
-  if (!top.length) body.innerHTML = `<div class="empty">${esc(t('join', { kw: $('#joinHint').textContent.match(/“(.+)”/)?.[1] || 'câu' }))}</div>`;
+  if (!top.length) body.innerHTML = `<div class="empty">${esc(t('join', { kw: $('#joinHint').textContent.match(/“(.+)”/)?.[1] || 'mancing' }))}</div>`;
   else {
     const p0 = top[0], sp0 = boardMode === 0 ? SP[p0.best.sid] : null;
     body.innerHTML = `<div class="b1">${avHTML(p0)}<div><div class="nm">${esc(p0.name)}</div><div class="kg">${fmtKg(val(p0))}</div>${sp0 ? `<div class="sp"><img src="${fishURL(sp0)}" alt="">${esc(spName(sp0))}</div>` : `<div class="sp">${fmtN(p0.catches)} ${esc(L.caughtN)}</div>`}</div></div>` +
@@ -812,7 +812,7 @@ window.HoCauCa = { event: handle, players, get state() { return snapshot(); } };
 addEventListener('message', m => { if (m.data && m.data.pondEvent) handle(m.data.pondEvent); });
 
 /* ================= persistence ================= */
-const SAVE_KEY = `hocauca-${cfg.mode}`;
+const SAVE_KEY = `kolam-mancing-${cfg.mode}`;
 function snapshot() {
   const ps = [...players.values()].filter(p => p.total > 0 || p.seat >= 0).sort((a, b) => b.total - a.total).slice(0, 400)
     .map(p => ({ uid: p.uid, name: p.name, avatar: p.avatar, total: +p.total.toFixed(3), best: p.best, catches: p.catches, seated: p.seat >= 0 }));
@@ -857,7 +857,7 @@ function command(c) { // commands from the server console / staging tools
 }
 
 /* ================= staging: demo crowd + panel ================= */
-const BOT_NAMES = ['Phỉn', 'Bex', 'Việt Anh', 'Mai', 'Thảo', 'Ngọc', 'Long', 'Huy', 'Quang', 'Tuấn', 'Minh', 'Lan', 'Hà', 'Random77', 'Linh', 'Trang', 'Duy', 'Nta', 'GiaBao', 'Khoa', 'Giàng A Chuấy', 'Dewi', 'Rizky', 'Putri', 'Bagas', 'Sari', 'Andi', 'kopi.pagi', 'mancing_mania', 'reelqueen', 'Hùng', 'Bảo Ngọc', 'Tí', 'Tèo', 'Cường', 'Yến', 'Phương', 'Đạt', 'Nhi', 'Vy', 'Sơn', 'Hải', 'Wulan', 'Agus', 'Fajar', 'Nanda', 'Budi', 'Lucky', 'Ikan_cupang', 'Kiên'];
+const BOT_NAMES = ['Rizky', 'Dewi', 'Putri', 'Bagas', 'Sari', 'Andi', 'Wulan', 'Agus', 'Fajar', 'Nanda', 'Budi', 'Lucky', 'Ikan_cupang', 'Siti', 'Dimas', 'Ayu', 'Rina', 'Joko', 'Bayu', 'Indah', 'Yoga', 'Tari', 'Eko', 'Fitri', 'Hendra', 'Mega', 'Reza', 'Nadia', 'Galih', 'Citra', 'Arif', 'Lestari', 'Ucok', 'Tegar', 'Kevin', 'Salsa', 'Raka', 'Intan', 'Dodi', 'Maya', 'Asep', 'Nisa', 'Gilang', 'Vina', 'Pak Bambang', 'kopi.pagi', 'mancing_mania', 'Raja Kolam', 'Bang Jago', 'Mas Bro'];
 let mockOn = false, bots = STAGING && cfg.bots && !served, botRate = cfg.botRate || 1, botT = 0, botLikeT = 0, botGiftT = 6;
 function botTick(dt) {
   if (!bots) return;
@@ -866,9 +866,9 @@ function botTick(dt) {
   if (botT <= 0) {
     botT = team ? rnd(.1, .35) : boss ? rnd(.06, .3) : rnd(.4, 1.6);
     const who = u();
-    const txt = team ? pick(['kéo', 'kéo!!', 'tarik', 'reel', 'kéo kéo']) : boss ? pick(['đánh', 'lao!', 'attack', 'serang']) : seatedCount() < SEATS * .7 && Math.random() < .6 ? pick(['câu', 'câu!', 'cau', 'mancing', 'fish']) : pick(['hay quá', 'lên cá đi', 'wkwk', 'gg', 'đẹp', 'mantap', 'cá to!']);
+    const txt = team ? pick(['tarik', 'tarik!!', 'trik', 'tarik tarik', 'gas']) : boss ? pick(['serang', 'tombak!', 'hajar', 'serang!!']) : seatedCount() < SEATS * .7 && Math.random() < .6 ? pick(['mancing', 'mancing!', 'pancing', 'ikut mancing', 'mancing dong']) : pick(['mantap', 'wkwk', 'gg', 'ikannya gede!', 'hoki banget', 'semangat', 'keren']);
     handle({ type: 'comment', ...who, text: txt });
-    if (strikeP && Math.random() < .25) handle({ type: 'comment', user: strikeP.uid, nick: strikeP.name, text: 'giật' });
+    if (strikeP && Math.random() < .25) handle({ type: 'comment', user: strikeP.uid, nick: strikeP.name, text: 'sentak' });
   }
   if (botLikeT <= 0) { botLikeT = rnd(.3, 1); handle({ type: 'like', ...u(), count: Math.floor(rnd(3, 25)) }); }
   if (botGiftT <= 0) { botGiftT = rnd(7, 15); const r = Math.random(); handle({ type: 'gift', ...u(), diamonds: r < .6 ? 1 : r < .85 ? 5 : r < .97 ? 30 : 299, giftName: r < .6 ? 'Rose' : r < .85 ? 'Finger Heart' : r < .97 ? 'Doughnut' : 'Hat and Mustache' }); }
@@ -884,13 +884,13 @@ if (STAGING) {
     <label for="pRate">Crowd activity</label><input type="range" id="pRate" min=".2" max="4" step=".1" value="${botRate}">
     <div class="g3" style="margin-top:6px"><button data-fill="10">+10 viewers</button><button data-fill="40">Fill pond</button><button id="pClear">Empty pond</button></div>
     <h3>Act as a viewer</h3><label for="pWho">Name</label><input type="text" id="pWho" value="Tester">
-    <div class="row" style="margin-top:6px"><input type="text" id="pMsg" value="câu" aria-label="Comment"><button id="pSay">Send</button></div>
+    <div class="row" style="margin-top:6px"><input type="text" id="pMsg" value="mancing" aria-label="Comment"><button id="pSay">Send</button></div>
     <div class="g3" style="margin-top:6px"><button id="pLike" class="hot">+50 likes</button><button id="pFollow">Follow</button><button id="pShare">Share</button></div>
     <div class="g3" style="margin-top:6px">${[[1, 'Rose'], [5, 'Finger Heart'], [30, 'Doughnut'], [299, 'Hat'], [1000, 'Universe']].map(([d, n]) => `<button class="${d >= 1000 ? 'vio' : d >= 30 ? 'gold' : ''}" data-gift="${d}" data-n="${n}">${n} · ${d}</button>`).join('')}</div>
     <label for="pForce">Force my next fish</label><select id="pForce"><option value="">Random</option>${FISHABLE.map(s => `<option value="${s.id}">${esc(s.names[LI])} · ${esc(RAR[s.r][cfg.lang])}</option>`).join('')}</select>
     <h3>World</h3><div class="g3"><button id="pGold" class="gold">Golden hour</button><button id="pBoss" class="vio">Boss</button><button id="pRain">Rain</button></div>
     <label for="pHour">Time of day</label><input type="range" id="pHour" min="0" max="23.9" step=".1" value="${(gameMin / 60).toFixed(1)}">
-    <div class="g2" style="margin-top:6px"><select id="pSpeed" aria-label="Game speed">${[1, 2, 4, 8].map(s => `<option value="${s}" ${s === timeScale ? 'selected' : ''}>Speed ×${s}</option>`).join('')}</select><select id="pLang" aria-label="Language">${[['vi', 'Tiếng Việt'], ['id', 'Bahasa Indonesia'], ['en', 'English']].map(([k, n]) => `<option value="${k}" ${k === cfg.lang ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="g2" style="margin-top:6px"><select id="pSpeed" aria-label="Game speed">${[1, 2, 4, 8].map(s => `<option value="${s}" ${s === timeScale ? 'selected' : ''}>Speed ×${s}</option>`).join('')}</select><select id="pLang" aria-label="Language">${[['id', 'Bahasa Indonesia'], ['en', 'English']].map(([k, n]) => `<option value="${k}" ${k === cfg.lang ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
     <div class="g2" style="margin-top:6px"><button id="pReset">Reset session</button><button id="pHide">Hide panel (H)</button></div>
     <h3>Stats</h3><div id="stats"></div><h3>Event log</h3><div id="log"></div>`;
     const me = () => { const n = $('#pWho').value.trim() || 'Tester'; return { user: 'tester_' + n, nick: n }; };
@@ -898,7 +898,7 @@ if (STAGING) {
     on('#pBots', e => { if (served && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'mock', on: !mockOn, rate: botRate })); else { bots = !bots; e.currentTarget.setAttribute('aria-pressed', bots); } });
     on('#pSnd', e => { sfx.set(!sfx.on); e.currentTarget.setAttribute('aria-pressed', sfx.on); });
     $('#pRate').addEventListener('input', e => { botRate = +e.target.value; if (served && ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'mock', on: mockOn, rate: botRate })); });
-    on('[data-fill]', e => { const n = +e.currentTarget.dataset.fill; for (let i = 0; i < n; i++) { const nm = pick(BOT_NAMES) + (Math.random() * 99 | 0); handle({ type: 'comment', user: 'bot_' + nm, nick: nm, text: 'câu' }); } });
+    on('[data-fill]', e => { const n = +e.currentTarget.dataset.fill; for (let i = 0; i < n; i++) { const nm = pick(BOT_NAMES) + (Math.random() * 99 | 0); handle({ type: 'comment', user: 'bot_' + nm, nick: nm, text: 'mancing' }); } });
     on('#pClear', () => { for (const p of [...seats]) if (p) unseat(p, false); queue.length = 0; updateSeats(); });
     const say = () => { const m = $('#pMsg').value.trim(); if (m) handle({ type: 'comment', ...me(), text: m }); };
     on('#pSay', say); $('#pMsg').addEventListener('keydown', e => { if (e.key === 'Enter') say(); });

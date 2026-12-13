@@ -1,6 +1,6 @@
-# Hồ Câu Cá LIVE
+# Kolam Mancing LIVE
 
-An interactive fishing pond for TikTok LIVE, built with three.js. Viewers comment to take a seat on the boardwalk and fish together. There are 32 species, from tiny rasbora to the Thủy quái lake monster. The overlay is 9:16 and available in Vietnamese, Indonesian and English.
+An interactive fishing pond for TikTok LIVE, built with three.js. Viewers comment to take a seat on the boardwalk and fish together. There are 32 species, from the tiny seluang to the Monster danau. The overlay is 9:16, in Indonesian by default, with English as an option.
 
 ![All 32 fish](public/assets/fish/_sheet.png)
 
@@ -8,23 +8,23 @@ An interactive fishing pond for TikTok LIVE, built with three.js. Viewers commen
 
 | Viewer does | What happens |
 |---|---|
-| Comments **câu** (or `cau`, `mancing`, `fish`) | Takes a seat on the boardwalk (40 seats, then a queue) and fishes automatically. |
+| Comments **mancing** (or `pancing`, `ikut`, `fish`) | Takes a seat on the boardwalk (40 seats, then a queue) and fishes automatically. |
 | Taps likes | Their own fish bites sooner. Everyone's likes fill the **heart meter** → **Golden Hour** (bites 2× faster, more rare fish). |
 | Rose (1 coin) / 5+ coins | Fragrant bait: luck +1 / +2 for 5 casts, and an instant bite. |
 | 30+ coins | **Golden rod** for 3 minutes: best luck, fish 25% heavier. |
 | 200+ coins | **Fish rain**: Golden Hour for everyone, plus a golden rod for the sender. |
-| 1000+ coins | Summons the **Thủy quái** boss. |
+| 1000+ coins | Summons the **Monster danau** boss. |
 | Follow / Share | Free bait / +100 hearts. |
 
 **Rarity and big moments**
 
 - **Common, Uncommon, Rare** fish land automatically. Rare catches fill the **Rare fish** meter. When it's full, the boss appears.
-- **Epic:** the angler sees **GIẬT!** and has 10 seconds to comment. If they make it, they land the fish +15% heavier. If not, it's a 45% chance.
-- **Legendary:** the whole chat types **kéo** (or `tarik` / `reel`) to pull together. The helpers share 30% of the weight.
-- **Thủy quái (boss):** comments throw harpoons from each angler's rod, likes do damage, and gifts hit hard. When it's defeated, everyone shares its weight according to the damage they did.
-- **Day and night, and rain:** the in-game clock runs a full day (24 real minutes in production). Night brings catfish, eels and the **Ghost arowana** (night only). Rain makes snakehead and climbing perch bite. The **Dragon carp** only bites with luck 2+ (gift bait).
+- **Epic:** the angler sees **TARIK!** and has 10 seconds to comment. If they make it, they land the fish +15% heavier. If not, it's a 45% chance.
+- **Legendary:** the whole chat types **tarik** (or `reel`) to pull together. The helpers share 30% of the weight.
+- **Monster danau (boss):** comments throw harpoons from each angler's rod, likes do damage, and gifts hit hard. When it's defeated, everyone shares its weight according to the damage they did.
+- **Day and night, and rain:** the in-game clock runs a full day (24 real minutes in production). Night brings catfish, eels and the **Ikan arwana hantu** (night only). Rain makes snakehead and climbing perch bite. The **Ikan mas naga** only bites with luck 2+ (gift bait).
 
-The leaderboard switches between **Biggest fish** and **Total weight** every 12 seconds. New species, joins and gifts show in the feed. Uncommon or better catches, trophy sizes and records pop up as a catch card.
+The leaderboard switches between **Ikan terbesar** (biggest fish) and **Total berat** (total weight) every 12 seconds. New species, joins and gifts show in the feed. Uncommon or better catches, trophy sizes and records pop up as a catch card.
 
 ## Two modes
 
@@ -70,7 +70,7 @@ The session (leaderboard, collection, who is seated) is saved every few seconds.
 npm run reset:production
 ```
 
-**Server console commands** (type them while it runs): `golden`, `boss`, `rain`, `reset`, `lang vi|id|en`, `mock on|off`, `status`. `http://localhost:8787/health` shows status as JSON.
+**Server console commands** (type them while it runs): `golden`, `boss`, `rain`, `reset`, `lang id|en`, `mock on|off`, `status`. `http://localhost:8787/health` shows status as JSON.
 
 The bridge uses the unofficial [tiktok-live-connector](https://www.npmjs.com/package/tiktok-live-connector) library.
 
@@ -103,7 +103,7 @@ scripts/           build-fish-assets.mjs
 Other bridges can drive the game. Send JSON to the page's WebSocket at `/ws`, or call `window.HoCauCa.event({...})`:
 
 ```json
-{"type":"comment","user":"uid","nick":"Mai","avatar":"https://…","text":"câu"}
+{"type":"comment","user":"uid","nick":"Dewi","avatar":"https://…","text":"mancing"}
 {"type":"like","user":"uid","count":15}
 {"type":"gift","user":"uid","diamonds":30,"giftName":"Doughnut"}
 ```

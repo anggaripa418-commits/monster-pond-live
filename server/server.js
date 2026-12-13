@@ -1,4 +1,4 @@
-// Hồ Câu Cá LIVE — server: hosts the game, bridges TikTok LIVE events over WebSocket,
+// Kolam Mancing LIVE — server: hosts the game, bridges TikTok LIVE events over WebSocket,
 // runs a mock crowd in staging, and keeps the session (scores, collection) on disk.
 //
 //   npm run staging                      mock crowd, test panel, fast timers
@@ -87,11 +87,11 @@ wss.on('connection', ws => {
 });
 
 server.listen(port, () => {
-  log(`Hồ Câu Cá · ${mode.toUpperCase()}`);
+  log(`Kolam Mancing · ${mode.toUpperCase()}`);
   log(`Overlay:  http://localhost:${port}/`);
   log(`Health:   http://localhost:${port}/health`);
   if (mode === 'production') log('Add the overlay URL as a browser source (1080×1920) in OBS or TikTok LIVE Studio.');
-  log('Console commands: golden · boss · rain · reset · lang vi|id|en · mock on|off · status');
+  log('Console commands: golden · boss · rain · reset · lang id|en · mock on|off · status');
 });
 
 /* ---------- TikTok LIVE ---------- */
@@ -126,14 +126,14 @@ async function startTikTok() {
 startTikTok();
 
 /* ---------- mock crowd (staging) ---------- */
-const BOTS = ['Phỉn', 'Bex', 'Việt Anh', 'Mai', 'Thảo', 'Ngọc', 'Long', 'Huy', 'Quang', 'Tuấn', 'Minh', 'Lan', 'Hà', 'Random77', 'Linh', 'Trang', 'Duy', 'Nta', 'GiaBao', 'Khoa', 'Giàng A Chuấy', 'Dewi', 'Rizky', 'Putri', 'Bagas', 'Sari', 'Andi', 'kopi.pagi', 'mancing_mania', 'Hùng', 'Bảo Ngọc', 'Tí', 'Tèo', 'Cường', 'Yến', 'Phương', 'Đạt', 'Nhi', 'Vy', 'Sơn', 'Hải', 'Wulan', 'Agus', 'Fajar', 'Nanda', 'Lucky', 'Kiên'];
+const BOTS = ['Rizky', 'Dewi', 'Putri', 'Bagas', 'Sari', 'Andi', 'Wulan', 'Agus', 'Fajar', 'Nanda', 'Budi', 'Lucky', 'Siti', 'Dimas', 'Ayu', 'Rina', 'Joko', 'Bayu', 'Indah', 'Yoga', 'Tari', 'Eko', 'Fitri', 'Hendra', 'Mega', 'Reza', 'Nadia', 'Galih', 'Citra', 'Arif', 'Ucok', 'Tegar', 'Kevin', 'Salsa', 'Raka', 'Intan', 'Asep', 'Nisa', 'Gilang', 'Pak Bambang', 'kopi.pagi', 'mancing_mania', 'Bang Jago'];
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const bot = () => { const n = pick(BOTS); return { user: 'mock_' + n, nick: n, avatar: '' }; };
 let tick = 0;
 setInterval(() => {
   if (!mockOn || mode !== 'staging') return;
   tick++;
-  if (Math.random() < .55 * mockRate) send({ type: 'comment', ...bot(), text: pick(['câu', 'câu', 'cau', 'mancing', 'kéo', 'kéo', 'tarik', 'reel', 'đánh', 'hay quá', 'wkwk', 'giật', 'lên cá đi', 'mantap']) });
+  if (Math.random() < .55 * mockRate) send({ type: 'comment', ...bot(), text: pick(['mancing', 'mancing', 'pancing', 'ikut mancing', 'tarik', 'tarik', 'trik', 'serang', 'wkwk', 'sentak', 'mantap', 'ikannya gede!']) });
   if (Math.random() < .5 * mockRate) send({ type: 'like', ...bot(), count: 1 + Math.floor(Math.random() * 20) });
   if (Math.random() < .03 * mockRate) { const r = Math.random(); send({ type: 'gift', ...bot(), diamonds: r < .6 ? 1 : r < .85 ? 5 : r < .97 ? 30 : 299, giftName: r < .6 ? 'Rose' : r < .85 ? 'Finger Heart' : r < .97 ? 'Doughnut' : 'Hat and Mustache' }); }
   if (Math.random() < .004 * mockRate) send({ type: Math.random() < .5 ? 'follow' : 'share', ...bot() });
@@ -147,7 +147,7 @@ if (process.stdin.isTTY) {
     else if (c === 'lang' && a) { clientCfg.lang = a; broadcastCmd({ cmd: 'lang', lang: a }); log(`Language ${a}`); }
     else if (c === 'mock') { mockOn = a !== 'off'; broadcastCmd({ cmd: 'mockState', on: mockOn, rate: mockRate }); log(`Mock crowd ${mockOn ? 'on' : 'off'}`); }
     else if (c === 'status') log(JSON.stringify({ mode, ...stats, mock: mockOn, players: state?.players?.length || 0 }));
-    else if (c) log('Commands: golden · boss · rain · reset · lang vi|id|en · mock on|off · status');
+    else if (c) log('Commands: golden · boss · rain · reset · lang id|en · mock on|off · status');
   });
 }
 setInterval(() => log(`events/min ${stats.events} · pages ${wss.clients.size} · tiktok ${stats.tiktok}`, (stats.events = 0, '')), 60000);
