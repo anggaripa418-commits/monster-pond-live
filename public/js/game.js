@@ -728,9 +728,12 @@ function placeAllTags() {
     const s=seatPos[p.seat], [x,y]=toScreen(s.x,DECK_Y,s.z);
     banks[+(x>=W/2)].push({p,y:y/W*100-4});
   }
+  // each column starts just under the panel above it (board on the left, guide or event on the right)
+  const under=el=>(el.offsetTop+el.offsetHeight)/W*100+1.6;
+  const tops=[under($('#board')), under($('#event').classList.contains('on') ? $('#event') : $('#guide'))];
   banks.forEach((bank,right)=>{
-    const bottom=right ? 157 : 103, spacing=4.35;
-    const capacity=Math.floor((bottom-72)/spacing)+1;
+    const bottom=right ? 157 : 103, spacing=4.35, top=tops[right];
+    const capacity=Math.floor((bottom-top)/spacing)+1;
     const pinned=({p})=>p===lastKing || p===strikeP || p===team?.p;
     bank.sort((a,b)=>a.y-b.y);
     const rotating=bank.filter(row=>!pinned(row));
@@ -741,7 +744,7 @@ function placeAllTags() {
       return i<0 || (i-start+rotating.length)%rotating.length<count;
     });
     for (const row of bank) row.p.tag.hidden=!visible.includes(row);
-    let last=72-spacing;
+    let last=top-spacing;
     visible.forEach(({p,y},j)=>{
       const tag=p.tag;
       tag.style.left=right ? 'auto' : '1%';
