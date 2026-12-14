@@ -19,9 +19,9 @@ An interactive fishing pond for TikTok LIVE, built with three.js. Viewers commen
 **Rarity and big moments**
 
 - **Common, Uncommon, Rare** fish land automatically. Rare catches fill the **Rare fish** meter. When it's full, the boss appears.
-- **Epic:** the angler sees **TARIK!** and has 10 seconds to comment. If they make it, they land the fish +15% heavier. If not, it's a 45% chance.
-- **Legendary** (20 fish, such as Ikan dewa, Ikan api phoenix and Ikan arwana kaisar): the whole chat types **tarik** (or `reel`) to pull together. The helpers share 30% of the weight.
-- **Monster danau (boss):** comments throw harpoons from each angler's rod, likes do damage, and gifts hit hard. When it's defeated, everyone shares its weight according to the damage they did.
+- **Epic:** the angler sees **TARIK!** and has 60 seconds to comment. If they make it, they land the fish +15% heavier. If not, it's a 45% chance.
+- **Legendary** (20 fish, such as Ikan dewa, Ikan api phoenix and Ikan arwana kaisar): the whole chat types **tarik** (or `reel`) to pull together within 60 seconds. The helpers share 30% of the weight.
+- **Monster danau (boss):** comments throw harpoons from each angler's rod, likes do damage, and gifts hit hard. It stays for up to 2 minutes and can't be beaten in the first minute, and one gift can take at most 20% of its HP, so everyone gets to play. When it's defeated, everyone shares its weight according to the damage they did.
 - **Day and night, and rain:** the in-game clock runs a full day (24 real minutes in production). Night brings catfish, eels and the **Ikan arwana hantu** (night only). Rain makes snakehead and climbing perch bite. Night brings Ikan raja laut and Ikan bulan purnama too, and rain brings Ikan pelangi suci. The **Ikan mas naga**, **Ikan api phoenix** and **Ikan arwana kaisar** only bite with luck 2+ (gift bait).
 
 The angler with the biggest fish is the **Raja Kolam** (Pond King): they wear a gold crown on the boardwalk and their name tag turns gold. The leaderboard switches between **Ikan terbesar** (biggest fish) and **Total berat** (total weight) every 12 seconds. New species, joins and gifts show in the feed. Uncommon or better catches, trophy sizes and records pop up as a catch card. The **Koleksi** counter shows how many of the 200 species the stream has caught.
@@ -33,7 +33,7 @@ The overlay is laid out around TikTok LIVE's own UI. TikTok draws the host badge
 - **Join bar:** "Komen **mancing** untuk ikut", plus seats taken and the in-game clock.
 - **Stats strip:** the rare-fish meter (fills toward the boss), the like meter (fills toward Golden Hour) and the **Koleksi** count out of 200.
 - **Leaderboard** (left): top 4, flipping between *Terbesar* (biggest fish, with the fish shown) and *Total* every 12 seconds.
-- **Gift card** (right): likes and every gift tier with its coin price. Strike, team reel and boss boxes take its place while they run.
+- **Right panel**: left empty by default so the stream can show its own gift graphics there (set `giftCard: true` in the config to show the built-in gift list). Strike, team reel and boss boxes appear there while they run.
 - **Catch cards and big moments** appear in the middle of the screen, never under the chat. One line of activity (new species, new Raja Kolam) runs under the panels.
 - Name tags follow seat order. When one bank fills up, its extra names rotate every five seconds to keep chat clear. The king and active event owners keep their places.
 

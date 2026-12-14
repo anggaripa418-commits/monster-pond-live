@@ -15,9 +15,9 @@ const seeded = seed => { let s = hash(seed) || 1; return () => ((s = Math.imul(s
 const DEF = {
   mode: 'production', lang: 'id', seats: 32, joinKeywords: ['mancing', 'pancing', 'ikut', 'fish', 'join'], joinOnAnyComment: false,
   idleMinutes: 5, heartGoal: 3000, rareGoal: 20, goldenSeconds: 60, dayMinutes: 24, startHour: 9, biteMin: 9, biteMax: 20,
-  cardMinRarity: 1, bossSeconds: 90, bossBaseHp: 1500, teamSeconds: 22, sound: true, renderScale: 1, ws: 'auto', bots: false, botRate: 1
+  cardMinRarity: 1, bossSeconds: 120, bossMinSeconds: 60, bossBaseHp: 1500, teamSeconds: 60, strikeSeconds: 60, giftCard: false, sound: true, renderScale: 1, ws: 'auto', bots: false, botRate: 1
 };
-const STAGE_DEF = { heartGoal: 600, rareGoal: 6, dayMinutes: 8, biteMin: 4, biteMax: 10, idleMinutes: 3, sound: false, bots: true, goldenSeconds: 40, bossSeconds: 75, bossBaseHp: 800 };
+const STAGE_DEF = { heartGoal: 600, rareGoal: 6, dayMinutes: 8, biteMin: 4, biteMax: 10, idleMinutes: 3, sound: false, bots: true, goldenSeconds: 40, bossSeconds: 120, bossBaseHp: 800 };
 const qs = new URLSearchParams(location.search), hashArg = location.hash.slice(1);
 let served = false, cfg = { ...DEF };
 try { const r = await fetch('config.json', { cache: 'no-store' }); if (r.ok) { cfg = { ...DEF, ...(await r.json()) }; served = true; } } catch (e) { /* static preview */ }
@@ -54,6 +54,8 @@ function renderGuide() {
   $('#gL').innerHTML = row(`<svg class="ico" viewBox="0 0 24 24">${heart}</svg>${esc(L.gLike)}`, L.gLikeD) +
     row(coin(G.bait), L.gBait) + row(coin(G.bait2, 1), L.gBait2) + row(coin(G.rod, 1), L.gRod, 'big') + row(coin(G.rain, 1), L.gRain, 'big') + row(coin(G.boss, 1), L.gBoss, 'boss');
 }
+// the gift list can be switched off (giftCard: false) so the stream can show its own gift graphics there; the space stays reserved
+$('#guide').classList.toggle('blank', !cfg.giftCard);
 function updateDex(pop) {
   const n = Object.keys(dexCount).length, el = $('#dexP'); $('#dexN').textContent = `${n}/${SPECIES.length}`;
   if (pop) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
@@ -960,9 +962,9 @@ function updatePlayer(p, dt, now) {
       rp.x = -.3 + Math.sin(p.t * 30) * .06; bob.set(p.spot[0] + Math.sin(p.t * 7) * .3, -.08 + Math.sin(p.t * 22) * .05, p.spot[1] + Math.cos(p.t * 5) * .3);
       if (p.shadow) { p.shadow.position.set(bob.x, -.35, bob.z); faceDir(p.shadow, Math.cos(p.t * 7), -Math.sin(p.t * 5)); }
       if (Math.random() < dt * 6) splash(bob.x, bob.z, 4, .7);
-      const left = 10 - p.t;
+      const left = cfg.strikeSeconds - p.t;
       if (strikeP === p && !boss && !team) $('#evT').textContent=Math.ceil(left)+'s';
-      if (strikeP === p && !team && !boss) { $('#evB').style.width = clamp(left / 10 * 100, 0, 100) + '%'; }
+      if (strikeP === p && !team && !boss) { $('#evB').style.width = clamp(left / cfg.strikeSeconds * 100, 0, 100) + '%'; }
       if (left <= 0) { clearStrike(); if (Math.random() < .45) { p.state = 'reel'; p.t = 0; p.reelT = 1.6; } else escape(p); }
       updateLine(a, 0); break;
     }
@@ -1015,7 +1017,7 @@ function strikeHit(p) { clearStrike(); p.fish.kg *= 1.15; p.state = 'reel'; p.t 
 /* legendary fish: the whole chat reels */
 function startTeam(p) {
   if (strikeP === p) clearStrike();
-  team = { p, prog: 35, t: cfg.teamSeconds, helpers: new Map(), a: 0 };
+  team = { p, prog: 50, t: cfg.teamSeconds, helpers: new Map(), a: 0 };
   p.state = 'team'; shake = .5; sfx.roar();
   renderTeam();
 }
@@ -1030,7 +1032,7 @@ function teamPull(p, amt) {
   if (team.prog >= 100) endTeam(true);
 }
 function updateTeam(dt) {
-  const T = team; T.t -= dt; T.a += dt; T.prog -= dt * (4.2 + Math.min(4, seatedCount() * .08));
+  const T = team; T.t -= dt; T.a += dt; T.prog -= dt * (50 / cfg.teamSeconds) * (1 + Math.min(1.5, seatedCount() * .05)); // empty chat: the bar lasts the whole window
   $('#evB').style.width = clamp(T.prog, 0, 100) + '%'; $('#evT').textContent = `${Math.ceil(T.t)}s · ${t('teamHelp', { n: T.helpers.size })}`;
   if (T.prog <= 0 || T.t <= 0) endTeam(false);
 }
@@ -1107,7 +1109,10 @@ function startBoss(by) {
 }
 function hitBoss(p, dmg, fromSeat) {
   if (!boss || boss.out) return;
+  dmg = Math.min(dmg, boss.max * .2); // one big gift can't end the fight alone
   p.dmg += dmg; boss.hp -= dmg;
+  const early = cfg.bossSeconds - boss.t < cfg.bossMinSeconds; // keep it alive for the first minute so everyone gets to play
+  if (early) boss.hp = Math.max(boss.hp, boss.max * .05);
   if (fromSeat && harpoons.length < 50) {
     const h = new THREE.Mesh(HARP, harpM); let from;
     if (p.a) { p.a.tip.getWorldPosition(tmpV); from = tmpV.clone(); } else { const s = seatPos[Math.random() * SEATS | 0]; from = new THREE.Vector3(s.x, 1.2, s.z); }
@@ -1311,7 +1316,7 @@ function process(e) {
 }
 function gift(p, coins, name) {
   const tier = D.GIFTS.find(g => coins >= g.min)?.act || 'bait';
-  if (boss && !boss.out) { hitBoss(p, coins * 10 + 20, true); feed(`<b>${esc(p.name)}</b> · ${esc(name)} · −${fmtN(coins * 10 + 20)} HP`, 'gift'); return; }
+  if (boss && !boss.out) { const d = Math.round(Math.min(coins * 10 + 20, boss.max * .2)); hitBoss(p, d, true); feed(`<b>${esc(p.name)}</b> · ${esc(name)} · −${fmtN(d)} HP`, 'gift'); return; }
   if (team) teamPull(p, coins * 2 + 10);
   seatPlayer(p);
   if (tier === 'boss') { startBoss(p); return; }

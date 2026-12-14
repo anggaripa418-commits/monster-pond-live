@@ -75,7 +75,7 @@ b{font-weight:900}
 #gL li.boss .v{color:#ff9ab2}#gL li.big .v{color:var(--gold)}
 .coin{display:inline-flex;align-items:center;gap:.6cqw;font-style:normal;color:var(--text)}
 .coin::before{content:'';width:2.8cqw;height:2.8cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffcc80 55%,#c98a00);box-shadow:inset 0 0 0 .25cqw #a86a00}
-.guide{transition:opacity .3s,transform .3s}.guide.off{opacity:0;transform:translateY(-1.5cqw)}
+.guide{transition:opacity .3s,transform .3s}.guide.blank{visibility:hidden}.guide.off{opacity:0;transform:translateY(-1.5cqw)}
 
 .event{opacity:0;transform:translateY(-1.5cqw);transition:opacity .3s,transform .3s;border-top:.9cqw solid var(--violet)}
 .event.on{opacity:1;transform:none}
