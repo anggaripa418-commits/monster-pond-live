@@ -61,6 +61,8 @@ The staging panel lets you act as a viewer (comment, likes, every gift tier, fol
 
 ## Setup
 
+Going live? Follow **[GO-LIVE.md](GO-LIVE.md)**: setup, a rehearsal checklist, stream-day steps and fixes for common problems.
+
 You need Node.js 18 or newer.
 
 ```bash
