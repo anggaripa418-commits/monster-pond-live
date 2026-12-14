@@ -85,7 +85,24 @@ The session (leaderboard, collection, who is seated) is saved every few seconds.
 npm run reset:production
 ```
 
-**Server console commands** (type them while it runs): `golden`, `boss`, `rain`, `reset`, `lang id|en`, `mock on|off`, `status`. `http://localhost:8787/health` shows status as JSON.
+### Controller page
+
+Open `http://localhost:8787/control` and enter the PIN. The server prints the PIN when it starts, plus a LAN address so you can run it from a phone on the same Wi-Fi. Set `CONTROL_PIN` in `.env` to keep the same PIN between restarts.
+
+The controller shows:
+- the TikTok connection state, viewers, and comments, likes and gifts per minute
+- whether the overlay page is open and its FPS
+- seated players, with buttons to kick or block a viewer (blocks are saved in `data/banned.json`)
+
+It also has buttons for Golden Hour, the lake monster, rain, time of day, language, sound and session reset. The test section sends a fake comment, likes, follow, share or gifts as "Tes Host", so you can check the overlay before going live.
+
+**Server console commands** (type them while it runs): `golden`, `boss`, `rain`, `reset`, `reconnect`, `lang id|en`, `mock on|off`, `status`. `http://localhost:8787/health` shows status as JSON.
+
+**Check the TikTok event handling** without going live. This feeds real TikTok message formats through the library and checks comments, viewers, likes, gift combos, follows and shares:
+
+```bash
+npm run check:tiktok
+```
 
 The bridge uses the unofficial [tiktok-live-connector](https://www.npmjs.com/package/tiktok-live-connector) library.
 
@@ -123,12 +140,13 @@ This writes `<id>.png` (512×320, transparent), `<id>.svg` and `_sheet.png`, the
 
 ```
 config/            staging.json, production.json
-public/            the overlay (index.html, css, js, vendor/three.min.js, assets/fish)
+public/            the overlay (index.html, css, js, vendor/three.min.js, assets/fish) and control.html
   js/data.js       species, rarities, gift tiers, translations
   js/fish-art.js   fish drawing generator
   js/game.js       game engine
-server/server.js   web server, TikTok bridge, mock crowd, saved sessions
-scripts/           build-fish-assets.mjs, check-overlay.mjs
+server/server.js   web server, controller socket, TikTok connection, mock crowd, saved sessions
+server/tiktok-events.js  turns TikTok messages into game events (combos, duplicates)
+scripts/           build-fish-assets.mjs, check-overlay.mjs, check-tiktok.mjs
 ```
 
 Other bridges can drive the game. Send JSON to the page's WebSocket at `/ws`, or call `window.HoCauCa.event({...})`:

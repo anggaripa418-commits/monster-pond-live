@@ -10,7 +10,8 @@
     "production": "node server/server.js --mode=production",
     "start": "node server/server.js --mode=production",
     "reset:production": "node server/server.js --mode=production --reset",
-    "assets": "node scripts/build-fish-assets.mjs"
+    "assets": "node scripts/build-fish-assets.mjs",
+    "check:tiktok": "node scripts/check-tiktok.mjs"
   },
   "dependencies": {
     "tiktok-live-connector": "2.6.0",
