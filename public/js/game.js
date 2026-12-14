@@ -1277,7 +1277,7 @@ const inbox = []; let evCount = 0, evRate = 0;
 const lc = s => String(s || '').toLowerCase().normalize('NFC');
 const isJoin = txt => { const s = lc(txt); return cfg.joinOnAnyComment || cfg.joinKeywords.some(k => s.includes(lc(k))); };
 const isTeamWord = txt => { const s = lc(txt); return [L.teamCmd, ...D.TEAM_WORDS].some(k => s.includes(lc(k))); };
-function handle(e) { if (e && typeof e === 'object' && e.type) { inbox.push(e); if (inbox.length > 1500) inbox.splice(0, inbox.length - 1500); } }
+function handle(e) { if (e && typeof e === 'object' && e.type) { if (window.HoCauCa?.tap?.(e) === false) return; inbox.push(e); if (inbox.length > 1500) inbox.splice(0, inbox.length - 1500); } }
 function process(e) {
   evCount++;
   if (STAGING && e.type !== 'like') log(`${e.type} ${e.nick || e.user || ''}${e.text ? ': ' + e.text : ''}${e.diamonds ? ' · ' + e.diamonds : ''}`);
@@ -1372,6 +1372,7 @@ function command(c) { // commands from the server console / staging tools
   if (c.cmd === 'lang') { setLang(c.lang); buildPanel?.(); }
   if (c.cmd === 'hour') gameMin = (+c.h || 0) * 60;
   if (c.cmd === 'force') { const p = players.get(c.uid); if (p && SP[c.sid]) { p.force = c.sid; if (p.state === 'wait') { p.sp = rollSpecies(p); p.fish = rollKg(p, p.sp); p.wait = Math.min(p.wait, p.t + 1.5); if (p.shadow) { disposeShadow(p.shadow); p.shadow = null; } } } }
+  if (c.cmd === 'bots' && !served) { bots = !!c.on; const b = $('#pBots'); if (b) b.setAttribute('aria-pressed', bots); }
   if (c.cmd === 'mockState') { mockOn = !!c.on; const b = $('#pBots'); if (b) b.setAttribute('aria-pressed', mockOn); }
   if (c.cmd === 'endBoss' && boss && !boss.out) endBoss(false);
   if (c.cmd === 'rainStop') rainTarget = 0;
@@ -1379,15 +1380,15 @@ function command(c) { // commands from the server console / staging tools
   if (c.cmd === 'kick') { const p = players.get(String(c.uid)); if (p) { const qi = queue.indexOf(p.uid); if (qi >= 0) queue.splice(qi, 1); if (p.seat >= 0) unseat(p); updateSeats(); } }
 }
 // what the host controller shows: sent to the server once a second
-function sendStatus() {
-  if (!ws || ws.readyState !== 1) return;
+function status() {
   const seated = seats.filter(Boolean).map(p => ({ uid: p.uid, name: p.name, total: +p.total.toFixed(2), best: p.best ? +p.best.kg.toFixed(2) : 0, catches: p.catches }));
-  ws.send(JSON.stringify({ type: 'status', seated, seats: SEATS, queue: queue.length, players: players.size, dex: Object.keys(dexCount).length, species: SPECIES.length,
+  return { type: 'status', seated, seats: SEATS, queue: queue.length, players: players.size, dex: Object.keys(dexCount).length, species: SPECIES.length,
     hearts, heartGoal: cfg.heartGoal, rare: rareCount, rareGoal: cfg.rareGoal, golden: Math.ceil(golden), rain: rainTarget > 0, hour: +(gameMin / 60).toFixed(1),
     boss: boss && !boss.out ? { hp: Math.max(0, Math.round(boss.hp)), max: boss.max, t: Math.ceil(boss.t) } : null, team: !!team, strike: !!strikeP,
-    fps, sound: sfx.on, lang: cfg.lang, record: record ? { kg: +record.kg.toFixed(2), name: players.get(record.uid)?.name || '' } : null }));
+    fps, sound: sfx.on, lang: cfg.lang, bots, record: record ? { kg: +record.kg.toFixed(2), name: players.get(record.uid)?.name || '' } : null };
 }
-setInterval(sendStatus, 1000);
+setInterval(() => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(status())); }, 1000);
+Object.assign(window.HoCauCa, { command, status }); // lets a host page drive the game without the server
 
 /* ================= staging: demo crowd + panel ================= */
 const BOT_NAMES = ['Rizky', 'Dewi', 'Putri', 'Bagas', 'Sari', 'Andi', 'Wulan', 'Agus', 'Fajar', 'Nanda', 'Budi', 'Lucky', 'Ikan_cupang', 'Siti', 'Dimas', 'Ayu', 'Rina', 'Joko', 'Bayu', 'Indah', 'Yoga', 'Tari', 'Eko', 'Fitri', 'Hendra', 'Mega', 'Reza', 'Nadia', 'Galih', 'Citra', 'Arif', 'Lestari', 'Ucok', 'Tegar', 'Kevin', 'Salsa', 'Raka', 'Intan', 'Dodi', 'Maya', 'Asep', 'Nisa', 'Gilang', 'Vina', 'Pak Bambang', 'kopi.pagi', 'mancing_mania', 'Raja Kolam', 'Bang Jago', 'Mas Bro'];
