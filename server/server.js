@@ -136,7 +136,7 @@ function controlCommand(m) {
   else if (c === 'mock' && mode === 'staging') { mockOn = !!m.on; broadcastCmd({ cmd: 'mockState', on: mockOn, rate: mockRate }); log(`Mock crowd ${mockOn ? 'on' : 'off'}`); }
   else if (c === 'test') { // rehearsal: a fake viewer the host can drive from the controller
     const who = { user: 'host_test', nick: 'Tes Host', avatar: '' }, k = m.kind;
-    if (k === 'comment') send({ type: 'comment', ...who, text: String(m.text || 'mancing').slice(0, 200) });
+    if (k === 'comment') send({ type: 'comment', ...who, text: String(m.text || cfg.client?.joinKeywords?.[0] || 'ikut').slice(0, 200) });
     else if (k === 'like') send({ type: 'like', ...who, count: 50 });
     else if (k === 'gift') send({ type: 'gift', ...who, diamonds: Math.max(1, Math.min(10000, +m.diamonds || 1)), giftName: 'Test' });
     else if (k === 'follow' || k === 'share') send({ type: k, ...who });
@@ -221,7 +221,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const bot = () => { const n = pick(BOTS); return { user: 'mock_' + n, nick: n, avatar: '' }; };
 setInterval(() => {
   if (!mockOn || mode !== 'staging') return;
-  if (Math.random() < .55 * mockRate) send({ type: 'comment', ...bot(), text: pick(['mancing', 'mancing', 'pancing', 'ikut mancing', 'tarik', 'tarik', 'trik', 'serang', 'wkwk', 'sentak', 'mantap', 'ikannya gede!']) });
+  if (Math.random() < .55 * mockRate) send({ type: 'comment', ...bot(), text: pick(['ikut', 'ikut', 'ikut!', 'aku ikut', 'tarik', 'tarik', 'trik', 'serang', 'wkwk', 'sentak', 'mantap', 'ikannya gede!']) });
   if (Math.random() < .5 * mockRate) send({ type: 'like', ...bot(), count: 1 + Math.floor(Math.random() * 20) });
   if (Math.random() < .03 * mockRate) { const r = Math.random(); send({ type: 'gift', ...bot(), diamonds: r < .6 ? 1 : r < .85 ? 5 : r < .97 ? 30 : 299, giftName: r < .6 ? 'Rose' : r < .85 ? 'Finger Heart' : r < .97 ? 'Doughnut' : 'Hat and Mustache' }); }
   if (Math.random() < .004 * mockRate) send({ type: Math.random() < .5 ? 'follow' : 'share', ...bot() });

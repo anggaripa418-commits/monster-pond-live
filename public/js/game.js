@@ -13,7 +13,7 @@ const seeded = seed => { let s = hash(seed) || 1; return () => ((s = Math.imul(s
 
 /* ================= config ================= */
 const DEF = {
-  mode: 'production', lang: 'id', seats: 32, joinKeywords: ['mancing', 'pancing', 'ikut', 'fish', 'join'], joinOnAnyComment: false,
+  mode: 'production', lang: 'id', seats: 32, joinKeywords: ['ikut', 'fish', 'join'], joinOnAnyComment: false,
   idleMinutes: 5, heartGoal: 3000, rareGoal: 20, goldenSeconds: 60, dayMinutes: 24, startHour: 9, biteMin: 9, biteMax: 20,
   cardMinRarity: 1, bossSeconds: 120, bossMinSeconds: 60, bossBaseHp: 1500, teamSeconds: 60, strikeSeconds: 60, giftCard: false, sound: true, renderScale: 1, ws: 'auto', bots: false, botRate: 1
 };
@@ -32,7 +32,7 @@ let L, LI, LOC, nfCache = {};
 function setLang(lang) {
   cfg.lang = D.T[lang] ? lang : 'id'; L = D.T[cfg.lang]; LI = D.LANG_IDX[cfg.lang]; LOC = D.LOCALE[cfg.lang]; nfCache = {};
   document.documentElement.lang = cfg.lang;
-  const kw = cfg.joinKeywords.find(k => ({ id: /mancing|pancing/, en: /fish|join|cast/ }[cfg.lang] || /./).test(k)) || cfg.joinKeywords[0];
+  const kw = cfg.joinKeywords.find(k => ({ id: /^ikut$/i, en: /fish|join|cast/ }[cfg.lang] || /./).test(k)) || cfg.joinKeywords[0];
   joinKw = kw;
   $('#joinA').textContent = L.joinA; $('#joinKw').textContent = kw; $('#joinB').textContent = L.joinB;
   $('#rareL').textContent = L.rare; $('#heartL').textContent = L.hearts; $('#gT').textContent = L.gifts; $('#dexL').textContent = L.dex;
@@ -46,7 +46,7 @@ function setLang(lang) {
   labels.forEach((label,i)=>$('.z'+(i+1)).textContent='TikTok · '+label);
   boardDirty = true;
 }
-let joinKw = 'mancing';
+let joinKw = 'ikut';
 function renderGuide() {
   const heart = '<path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" fill="#ff4f7b"/>';
   const row = (k, v, cls = '') => `<li class="${cls}"><span class="k">${k}</span><span class="v">${esc(v)}</span></li>`;
@@ -166,8 +166,8 @@ const water = new THREE.Mesh(new THREE.PlaneGeometry(RX * 2 + .6, RZ * 2 + .6, 1
   gl_FragColor=vec4(col,(.39+.095*d+.32*uBoss*d+vRing*.22)*(1.-smoothstep(.97,1.01,e)));}`
 }));
 water.renderOrder = 2; scene.add(water);
-const clock = new THREE.Clock();
-function ripple(x, z, s = 1) { ripples[ripI].set(x, z, clock.elapsedTime, s); ripI = (ripI + 1) % ripples.length; }
+let elapsedTime = 0;
+function ripple(x, z, s = 1) { ripples[ripI].set(x, z, elapsedTime, s); ripI = (ripI + 1) % ripples.length; }
 
 /* boardwalk */
 let deckMaterial;
@@ -801,7 +801,7 @@ function updateSky(dt) {
   deckMaterial.roughness=.76-.6*rain;
   sun.position.set(-9,21-15*WU.uDusk.value,-6);
   sun.color.lerp(cB.setHex(0xffbc64),WU.uGold.value*.72);
-  if(!reduced) swaying.forEach((m,i)=>m.rotation.z=.09*Math.sin(clock.elapsedTime*1.4+Math.floor(i/2)));
+  if(!reduced) swaying.forEach((m,i)=>m.rotation.z=.09*Math.sin(elapsedTime*1.4+Math.floor(i/2)));
   for (const l of lanterns) { if (l.win) l.win.emissiveIntensity = .3 + nightK * 1.6; else l.material.opacity = .25 + nightK * .75; }
   for (const L0 of lanternLights) L0.intensity = nightK * 3.85;
   flies.m.opacity = nightK;
@@ -845,7 +845,7 @@ function getPlayer(e) {
   const nm = String(e.nick || e.name || e.user || '').replace(/[\u0000-\u001f​-‏‪-‮]/g, '').trim();
   if (nm) p.name = [...nm].slice(0, 16).join('');
   if (e.avatar && /^https:\/\//.test(e.avatar)) p.avatar = e.avatar;
-  p.lastSeen = clock.elapsedTime;
+  p.lastSeen = elapsedTime;
   return p;
 }
 const seatedCount = () => seats.filter(Boolean).length;
@@ -879,7 +879,7 @@ function unseat(p, msg = true) {
   disposeAngler(p.a); p.a = null; p.tag.remove(); p.tag = null; placeAllTags();
   seats[p.seat] = null; p.seat = -1; p.state = 'off';
   if (msg) feed(t('left', { u: `<b>${esc(p.name)}</b>` }), 'join', true);
-  while (queue.length) { const q = players.get(queue.shift()); if (q && q.seat < 0 && clock.elapsedTime - q.lastSeen < cfg.idleMinutes * 60) { seatPlayer(q); break; } }
+  while (queue.length) { const q = players.get(queue.shift()); if (q && q.seat < 0 && elapsedTime - q.lastSeen < cfg.idleMinutes * 60) { seatPlayer(q); break; } }
   updateSeats();
 }
 function updateSeats() { $('#seatN').textContent = `${seatedCount()}/${SEATS}`; $('#queueN').textContent = queue.length ? '+' + queue.length + ' ' + t('waiting') : ''; }
@@ -1196,7 +1196,7 @@ function suspendCard() {
   $('#card').classList.remove('on');
 }
 function showCard(p, sp, kg, rec, trophy) {
-  const readyAt=clock.elapsedTime+(sp.r>=2 ? (.75+sp.size*.12)*.66/timeScale : 0);
+  const readyAt=elapsedTime+(sp.r>=2 ? (.75+sp.size*.12)*.66/timeScale : 0);
   cardQ.push({ p, sp, kg, rec, trophy, readyAt });
   if (cardQ.length > 5) { cardQ.sort((a, b) => b.sp.r - a.sp.r); cardQ.length = 5; }
 }
@@ -1210,7 +1210,7 @@ function nextCard(dt) {
     if(cardT<=0) { currentCard=null; $('#card').classList.remove('on'); }
     return;
   }
-  if(!cardQ.length || cardQ[0].readyAt>clock.elapsedTime) return;
+  if(!cardQ.length || cardQ[0].readyAt>elapsedTime) return;
   currentCard=cardQ.shift();
   const tier=currentCard.sp.r;
   cardT=currentCard.remaining ?? (tier>=4 ? 5.5 : tier>=2 ? 4 : 3);
@@ -1223,7 +1223,8 @@ function renderCard(c) {
     <div class="tx"><div class="ra">${'★'.repeat(Math.max(1, c.sp.r))} ${esc(r[cfg.lang])}${c.trophy ? ' · ' + esc(t('trophy')) : ''}</div><div class="fn">${esc(spName(c.sp))}</div><div class="kg">${fmtKg(c.kg)}</div>
     <div class="who">${avHTML(c.p)}<b>${esc(c.p.name)}</b></div></div>`;
   loadFish(el.querySelector('.pic img'), c.sp);
-  requestAnimationFrame(()=>{ if (currentCard===c) el.classList.add('on'); });
+  void el.offsetWidth; // Start the reveal even when requestAnimationFrame is suspended.
+  el.classList.add('on');
 }
 let boardMode = 0, boardFlip = 12, lastKing = null;
 const featured=[...customFish].map(id=>SP[id]).concat(SPECIES.filter(sp=>!customFish.has(sp.id)));
@@ -1343,7 +1344,7 @@ function save() {
 }
 function restore(s) {
   if (!s || s.v !== 2) return;
-  for (const q of s.players || []) { const p = getPlayer({ user: q.uid, nick: q.name, avatar: q.avatar }); p.total = q.total || 0; p.best = q.best && SP[q.best.sid] ? q.best : null; p.catches = q.catches || 0; p.lastSeen = clock.elapsedTime; if (q.seated && seatedCount() < SEATS) seatPlayer(p); }
+  for (const q of s.players || []) { const p = getPlayer({ user: q.uid, nick: q.name, avatar: q.avatar }); p.total = q.total || 0; p.best = q.best && SP[q.best.sid] ? q.best : null; p.catches = q.catches || 0; p.lastSeen = elapsedTime; if (q.seated && seatedCount() < SEATS) seatPlayer(p); }
   Object.assign(dexCount, s.dex || {}); updateDex(); rareCount = Math.min(s.rareCount || 0, cfg.rareGoal - 1); hearts = s.hearts || 0; record = s.record || null; bossKills = s.bossKills || 0;
   if (typeof s.gameMin === 'number') gameMin = s.gameMin;
   boardDirty = true;
@@ -1405,7 +1406,7 @@ function botTick(dt) {
   if (botT <= 0) {
     botT = team ? rnd(.1, .35) : boss ? rnd(.06, .3) : rnd(.4, 1.6);
     const who = u();
-    const txt = team ? pick(['tarik', 'tarik!!', 'trik', 'tarik tarik', 'gas']) : boss ? pick(['serang', 'tombak!', 'hajar', 'serang!!']) : seatedCount() < SEATS * .7 && Math.random() < .6 ? pick(['mancing', 'mancing!', 'pancing', 'ikut mancing', 'mancing dong']) : pick(['mantap', 'wkwk', 'gg', 'ikannya gede!', 'hoki banget', 'semangat', 'keren']);
+    const txt = team ? pick(['tarik', 'tarik!!', 'trik', 'tarik tarik', 'gas']) : boss ? pick(['serang', 'tombak!', 'hajar', 'serang!!']) : seatedCount() < SEATS * .7 && Math.random() < .6 ? pick(['ikut', 'ikut!', 'aku ikut', 'ikut dong']) : pick(['mantap', 'wkwk', 'gg', 'ikannya gede!', 'hoki banget', 'semangat', 'keren']);
     handle({ type: 'comment', ...who, text: txt });
     if (strikeP && Math.random() < .25) handle({ type: 'comment', user: strikeP.uid, nick: strikeP.name, text: 'sentak' });
   }
@@ -1485,7 +1486,7 @@ if (STAGING) {
     <div class="g2" style="margin-top:6px"><button id="pBots" aria-pressed="${served ? mockOn : bots}">Demo crowd</button><button id="pSnd" aria-pressed="${sfx.on}">Sound</button></div>
     <button id="pZones" style="width:100%;margin-top:6px" aria-pressed="${!$('#zones').hidden}">Show TikTok UI zones</button>
     <h3>Act as a viewer</h3>
-    <div class="row"><input type="text" id="pWho" value="Tester" aria-label="Viewer name" style="flex:.8"><input type="text" id="pMsg" value="mancing" aria-label="Comment"><button id="pSay">Send</button></div>
+    <div class="row"><input type="text" id="pWho" value="Tester" aria-label="Viewer name" style="flex:.8"><input type="text" id="pMsg" value="${esc(joinKw)}" aria-label="Comment"><button id="pSay">Send</button></div>
     <div class="g3" style="margin-top:6px"><button id="pLike" class="hot">+50 likes</button><button id="pFollow">Follow</button><button id="pShare">Share</button></div>
     <div class="g3" style="margin-top:6px">${[[1, 'Rose'], [5, 'Finger Heart'], [30, 'Doughnut'], [299, 'Hat'], [1000, 'Universe']].map(([d, n]) => `<button class="${d >= 1000 ? 'vio' : d >= 30 ? 'gold' : ''}" data-gift="${d}" data-n="${n}">${n} · ${d}</button>`).join('')}</div>
     <label for="pForce">Force my next fish (${FISHABLE.length})</label><select id="pForce"><option value="">Random</option>${RAR.slice(0, 5).map((r, ri) => `<optgroup label="${esc(r.en)}">${FISHABLE.filter(s => s.r === ri).map(s => `<option value="${s.id}">${esc(s.names[LI])}</option>`).join('')}</optgroup>`).join('')}</select>
@@ -1542,12 +1543,11 @@ new ResizeObserver(resize).observe(stage);
 for (let i = 0; i < 14; i++) addSwimmer(FISHABLE[Math.floor(Math.random() ** 1.8 * 60)]);
 if (wsWanted) connect();
 updateSeats();
-let fpsN = 0, fpsT = 0, fps = 0, statT = 0, lastFrame = 0;
+let fpsN = 0, fpsT = 0, fps = 0, statT = 0, lastFrame = performance.now();
 const minFrame = 1000 / (cfg.maxFps || 60) - 1;
-function frame(ms) {
-  requestAnimationFrame(frame);
-  if (ms - lastFrame < minFrame) return; lastFrame = ms;
-  const raw = Math.min(clock.getDelta(), .05), dt = raw * timeScale, now = clock.elapsedTime;
+function updateGame(raw) {
+  elapsedTime += raw;
+  const dt = raw * timeScale, now = elapsedTime;
   WU.uTime.value = now;
   for (const k of kois) k.m.visible=!boss || boss.rise<.45;
   // events
@@ -1619,15 +1619,51 @@ function frame(ms) {
   updateMeters();
   if (saveT > 0 && (saveT -= raw) <= 0) save();
   if ((statT -= raw) <= 0) { statT = 1; evRate = evCount; evCount = 0; if (STAGING && $('#stats')) $('#stats').textContent = `fps ${fps}   events/s ${evRate}\nseated ${seatedCount()}/${SEATS}   queue ${queue.length}\nplayers ${players.size}   species ${Object.keys(dexCount).length}/${SPECIES.length}\nhearts ${hearts}   rare ${rareCount}/${cfg.rareGoal}\ngolden ${golden.toFixed(0)}s   rain ${rain.toFixed(2)}   night ${nightK.toFixed(2)}\nboss ${boss ? Math.round(boss.hp) + ' hp' : '-'}   team ${team ? Math.round(team.prog) + '%' : '-'}\ndraw calls ${renderer.info.render.calls}   ws ${ws ? ['connecting', 'open', 'closing', 'closed'][ws.readyState] : 'off'}`; }
-  fpsN++; fpsT += raw; if (fpsT >= 1) { fps = fpsN; fpsN = 0; fpsT = 0; }
   // camera
   shake = Math.max(0, shake - raw * 1.5); const sh = reduced ? 0 : shake * shake * .25;
   if (!reduced) camera.position.set(camBase.x + Math.sin(now * .11) * .3, camBase.y + Math.sin(now * .07) * .18, camBase.z + Math.sin(now * .09 + 1) * .22);
   camera.lookAt(camTarget.x + rnd(-sh, sh), camTarget.y + rnd(-sh, sh), camTarget.z);
   camera.updateMatrixWorld(); placeAllTags();
-
-  renderer.render(scene, camera);
 }
+
+function advanceFrame(now) {
+  const elapsed = (now - lastFrame) / 1000;
+  if (elapsed <= 0 || elapsed * 1000 < minFrame) return;
+  lastFrame = now;
+  // Preserve short background gaps while bounding the work after a browser freeze.
+  const duration = Math.min(elapsed, 2);
+  const steps = Math.ceil(duration / .05);
+  for (let i = 0; i < steps; i++) updateGame(duration / steps);
+  renderer.render(scene, camera);
+  fpsN++; fpsT += elapsed; if (fpsT >= 1) { fps = Math.round(fpsN / fpsT); fpsN = 0; fpsT = 0; }
+}
+
+function frame() {
+  requestAnimationFrame(frame);
+  advanceFrame(performance.now());
+}
+
+const backgroundInterval = 100;
+function backgroundFrame() {
+  const now = performance.now();
+  if (now - lastFrame >= backgroundInterval) advanceFrame(now);
+}
+function startBackgroundTicker() {
+  // A worker can wake the overlay when Chromium stops sending animation frames.
+  try {
+    const ticker = new Worker('js/background-ticker.js');
+    ticker.onmessage = backgroundFrame;
+    ticker.addEventListener('error', () => {
+      ticker.terminate();
+      setInterval(backgroundFrame, backgroundInterval);
+    }, { once: true });
+    ticker.postMessage(backgroundInterval);
+  } catch {
+    setInterval(backgroundFrame, backgroundInterval);
+  }
+}
+
 setInterval(save, 15000);
 requestAnimationFrame(frame);
+startBackgroundTicker();
 })();

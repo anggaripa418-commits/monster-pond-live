@@ -8,7 +8,7 @@ An interactive fishing pond for TikTok LIVE, built with three.js. Viewers commen
 
 | Viewer does | What happens |
 |---|---|
-| Comments **mancing** (or `pancing`, `ikut`, `fish`) | Takes a seat on the boardwalk (32 seats, then a queue) and fishes automatically. |
+| Comments **ikut** (or `fish`, `join`) | Takes a seat on the boardwalk (32 seats, then a queue) and fishes automatically. |
 | Taps likes | Their own fish bites sooner. Everyone's likes fill the **heart meter** → **Golden Hour** (bites 2× faster, more rare fish). |
 | Rose (1 coin) / 5+ coins | Fragrant bait: luck +1 / +2 for 5 casts, and an instant bite. |
 | 30+ coins | **Golden rod** for 3 minutes: best luck, fish 25% heavier. |
@@ -30,7 +30,7 @@ The angler with the biggest fish is the **Raja Kolam** (Pond King): they wear a 
 
 The overlay is laid out around TikTok LIVE's own UI. TikTok draws the host badge and viewer count over the top ~11% of the video, and the chat, gift and like buttons over the bottom left. All game UI sits in the band between them:
 
-- **Join bar:** "Komen **mancing** untuk ikut", plus seats taken and the in-game clock.
+- **Join bar:** "Komen **ikut** untuk bergabung", plus seats taken and the in-game clock.
 - **Stats strip:** the rare-fish meter (fills toward the boss), the like meter (fills toward Golden Hour) and the **Koleksi** count out of 200.
 - **Leaderboard** (left): top 4, flipping between *Terbesar* (biggest fish, with the fish shown) and *Total* every 12 seconds.
 - **Right panel**: left empty by default so the stream can show its own gift graphics there (set `giftCard: true` in the config to show the built-in gift list). Strike, team reel and boss boxes appear there while they run.
@@ -154,7 +154,7 @@ scripts/           build-fish-assets.mjs, check-overlay.mjs, check-tiktok.mjs
 Other bridges can drive the game. Send JSON to the page's WebSocket at `/ws`, or call `window.HoCauCa.event({...})`:
 
 ```json
-{"type":"comment","user":"uid","nick":"Dewi","avatar":"https://…","text":"mancing"}
+{"type":"comment","user":"uid","nick":"Dewi","avatar":"https://…","text":"ikut"}
 {"type":"like","user":"uid","count":15}
 {"type":"gift","user":"uid","diamonds":30,"giftName":"Doughnut"}
 ```

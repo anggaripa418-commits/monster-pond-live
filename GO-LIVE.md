@@ -44,7 +44,7 @@ Go live for 10 to 15 minutes, ideally with a friend watching, and work through t
 2. Check the TikTok status on the controller:
    - **LIVE tersambung**: connected.
    - **Belum live**: you're not live yet. It keeps retrying by itself.
-3. Your friend comments `mancing`. They should sit at the pond **with their real name and photo**.
+3. Your friend comments `ikut`. They should sit at the pond **with their real name and photo**.
 4. Your friend likes and sends a small gift (a Rose). The like bar fills, the gift shows on screen, and the controller counts it.
 5. Your friend sends a Rose combo (tap it several times). The controller should count it as one gift worth the right number of coins, not many.
 6. Try Blokir on a test account, then Buka blokir.
@@ -67,7 +67,7 @@ If all of that works, you're ready.
    - the status is **LIVE tersambung**;
    - **Layar game** shows 1;
    - there's no warning line at the top.
-5. Tell viewers: comment **mancing** to fish.
+5. Tell viewers: comment **ikut** to fish.
 6. During the stream, use the controller to:
    - fire Golden Hour or the Monster when chat goes quiet;
    - remove trolls with **Blokir**.

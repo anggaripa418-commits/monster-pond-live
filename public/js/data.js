@@ -445,7 +445,7 @@
 
   const T = {
     id: {
-      title: 'KOLAM MANCING', join: 'Komen “{kw}” untuk ikut mancing', rare: 'Ikan langka', hearts: 'like',
+      title: 'KOLAM MANCING', join: 'Komen “{kw}” untuk bergabung', rare: 'Ikan langka', hearts: 'like',
       biggest: 'Ikan terbesar', total: 'Total berat', newSpecies: 'Baru! {f} · {n}/{t}',
       caught: '{u} dapat', toBoard: '+{kg} ke papan peringkat', record: 'Rekor baru!',
       joined: '{u} ikut mancing', left: '{u} pulang', full: 'Kolam penuh · {n} orang antre',
@@ -459,7 +459,7 @@
       rain: 'Hujan turun · betok & gabus lagi lapar', night: 'Malam tiba · ikan malam muncul', dawn: 'Pagi tiba',
       seats: 'kursi', escapedShort: 'Lepas!', trophy: 'Ukuran jumbo!', waiting: 'antre', you: 'kamu', disconnected: 'Koneksi server terputus',
       dex: 'Koleksi', caughtN: 'tertangkap',
-      joinA: 'Komen', joinB: 'untuk ikut', tabBig: 'Terbesar', tabTotal: 'Total', noCatch: 'Belum ada tangkapan. Siapa yang pertama?', guide: 'CARA MAIN', gifts: 'Gift', gJoin: 'ikut mancing', gLike: 'Like', gLikeD: 'Jam Emas', coins: 'koin',
+      joinA: 'Komen', joinB: 'untuk bergabung', tabBig: 'Terbesar', tabTotal: 'Total', noCatch: 'Belum ada tangkapan. Siapa yang pertama?', guide: 'CARA MAIN', gifts: 'Gift', gJoin: 'ikut mancing', gLike: 'Like', gLikeD: 'Jam Emas', coins: 'koin',
       gBait: 'Umpan', gBait2: 'Umpan besar', gRod: 'Joran emas', gRain: 'Hujan ikan', gBoss: 'Monster!', king: 'Raja Kolam'
     },
     en: {

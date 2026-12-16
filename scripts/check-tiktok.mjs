@@ -23,15 +23,15 @@ let failed = 0;
 const check = (name, ok, got) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '\n      got: ' + JSON.stringify(got)}`); if (!ok) failed++; };
 const take = () => out.splice(0);
 
-await feed('WebcastChatMessage', make('WebcastChatMessage', { common: common(), user: user('budi_77', 'Budi'), content: 'ikut mancing dong' }));
+await feed('WebcastChatMessage', make('WebcastChatMessage', { common: common(), user: user('budi_77', 'Budi'), content: 'ikut dong' }));
 let e = take();
-check('comment: text, handle, nickname, avatar', e.length === 1 && e[0].type === 'comment' && e[0].text === 'ikut mancing dong' && e[0].user === 'budi_77' && e[0].nick === 'Budi' && e[0].avatar.startsWith('https://'), e);
+check('comment: text, handle, nickname, avatar', e.length === 1 && e[0].type === 'comment' && e[0].text === 'ikut dong' && e[0].user === 'budi_77' && e[0].nick === 'Budi' && e[0].avatar.startsWith('https://'), e);
 
-await feed('WebcastChatMessage', make('WebcastChatMessage', { common: common(), user: user('sari', 'Sari'), content: 'mancing' }));
+await feed('WebcastChatMessage', make('WebcastChatMessage', { common: common(), user: user('sari', 'Sari'), content: 'ikut' }));
 e = take();
 check('two viewers stay two different players', e.length === 1 && e[0].user === 'sari', e);
 
-const dup = make('WebcastChatMessage', { common: common(), user: user('andi', 'Andi'), content: 'mancing' });
+const dup = make('WebcastChatMessage', { common: common(), user: user('andi', 'Andi'), content: 'ikut' });
 await feed('WebcastChatMessage', dup); await feed('WebcastChatMessage', dup);
 check('the same message delivered twice counts once', take().length === 1);
 
@@ -68,7 +68,7 @@ check('viewer enters the room', e.length === 1 && e[0].type === 'join' && e[0].u
 await feed('WebcastRoomUserSeqMessage', make('WebcastRoomUserSeqMessage', { common: common(), total: '1234' }));
 check('viewer count', notes.some(([k, v]) => k === 'viewers' && v === 1234), notes);
 
-await feed('WebcastChatMessage', make('WebcastChatMessage', { common: common(), user: part('User', {}), content: 'mancing' }));
+await feed('WebcastChatMessage', make('WebcastChatMessage', { common: common(), user: part('User', {}), content: 'ikut' }));
 check('a message with no sender is dropped, not given to a shared "guest"', take().length === 0);
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nAll TikTok bridge checks passed');

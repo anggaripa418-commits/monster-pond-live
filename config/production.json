@@ -5,7 +5,7 @@
   "client": {
     "lang": "id",
     "seats": 32,
-    "joinKeywords": ["mancing", "pancing", "ikut", "fish", "join"],
+    "joinKeywords": ["ikut", "fish", "join"],
     "joinOnAnyComment": false,
     "idleMinutes": 5,
     "heartGoal": 3000,
